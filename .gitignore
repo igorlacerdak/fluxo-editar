@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+nucleo-modelo/modelos/*
+!nucleo-modelo/modelos/.gitkeep

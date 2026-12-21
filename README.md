@@ -1,0 +1,65 @@
+# fluxo-editar
+
+Um fluxo de edição de vídeo com o Claude Code, em português. Você digita `/editar`, e ele mostra em que etapa o vídeo está e abre a próxima. Cada etapa é uma skill e pede a sua aprovação antes de seguir.
+
+Serve para quatro tipos de vídeo:
+
+| Tipo | O que é |
+|---|---|
+| `rosto` | você falando para a webcam, com elementos que reagem aos gestos |
+| `narrado` | só a voz (gravada ou gerada) sobre imagens, fotos de arquivo e animações |
+| `corte` | trechos de um vídeo longo (podcast, live) virando Shorts ou um longo |
+| `animado` | personagens e cenários em código, com narrador e elenco de vozes |
+
+Etapas: iniciar → roteiro → preparar → cortes → mapa → assets → recorte → animar → câmera → render (rascunho) → som → render (final) → publicar. Cada tipo usa só as que precisa.
+
+## Instalar (Claude Code)
+
+```
+/plugin marketplace add igorlacerdak/fluxo-editar
+/plugin install fluxo-editar@fluxo-editar
+```
+
+Depois, numa pasta qualquer, digite `/editar`. Na primeira vez ele pergunta onde criar a **pasta do estúdio** (sugestão: `~/Estudio`), copia para lá o núcleo (regras, guias de ofício, scripts) e o modelo de canal, e grava o caminho em `~/.claude/fluxo-editar.json`. Em seguida, `/editar canais` cria o seu primeiro canal numa conversa curta.
+
+Se o nome `/editar` colidir com outra skill, use `/fluxo-editar:editar`.
+
+## Como fica no seu computador
+
+```
+<estúdio>/
+├── _nucleo/          regras-comuns.md, ferramentas.md, vozes.md, oficio/, scripts/, sons/, modelos/, .venv/
+└── canais/
+    ├── _modelo/      o modelo de canal
+    └── <seu-canal>/  canal.md, perfil/, pautas/
+```
+
+O plugin traz só os modelos. Tudo o que é seu (canais, perfis, aprendizados, índice de sons, modelos baixados) fica na pasta do estúdio, e atualizar o plugin não apaga nada disso. Cada vídeo guarda o próprio estado em `_CLAUDE/projeto.json`, dentro da pasta do projeto.
+
+## O que precisa ter
+
+- **Claude Code**.
+- **FFmpeg**, **Python 3.12**, **Node 20+** e **Git** no PATH.
+- Uma **GPU NVIDIA** ajuda muito: transcrição, rastreio e recorte rodam na CPU, mas bem mais devagar.
+- Pacotes Python: a primeira `ed-preparar` propõe criar `_nucleo/.venv` com WhisperX, PyTorch (CUDA), MediaPipe e OpenCV, e só instala com o seu "sim". Os modelos (Whisper, MediaPipe, RVM, SAM 2) também são baixados só quando a etapa precisar.
+- **Motor de animação**, um dos dois, escolhido por canal:
+  - HyperFrames (a skill `hyperframes` instalada);
+  - [Remotion](https://www.remotion.dev/) (as skills `remotion-*` ajudam).
+- Opcional: Voice Studio/OmniVoice ou ElevenLabs para voz gerada; Demucs para separar voz e música; `yt-dlp` para trechos de vídeo.
+
+## Usar com outra IA
+
+As skills são arquivos `SKILL.md` em Markdown, num formato aberto que outras ferramentas de agente também leem. Copie a pasta `skills/` para onde a ferramenta procura skills e a pasta do estúdio para onde quiser, e crie o `~/.claude/fluxo-editar.json` à mão:
+
+```json
+{ "estudio": "C:/Users/voce/Estudio" }
+```
+
+Os conectores e skills específicos do Claude Code (HyperFrames, ElevenLabs etc.) podem não existir nessas ferramentas.
+
+## Regras que o fluxo segue
+
+- Nunca move, renomeia ou apaga as suas gravações; o que ele gera fica em `_CLAUDE/` e os renders em `Renders/`, sempre com versão (`_v01`, `_v02`).
+- Antes de instalar qualquer coisa, baixar mídia ou gastar créditos, pergunta.
+- Toda mídia de terceiros entra em `_CLAUDE/fontes.json` com origem, licença e crédito.
+- Durante as revisões, anota o que você pede num caderno de aprendizados; `/editar aprendizados` propõe levar isso para o perfil do canal ou para o núcleo.

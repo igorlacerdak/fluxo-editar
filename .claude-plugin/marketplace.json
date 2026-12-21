@@ -1,0 +1,11 @@
+{
+  "name": "fluxo-editar",
+  "owner": { "name": "Igor Lacerda" },
+  "plugins": [
+    {
+      "name": "fluxo-editar",
+      "source": "./",
+      "description": "Fluxo de edição de vídeo com o Claude, em português (/editar + 12 etapas ed-*)."
+    }
+  ]
+}
