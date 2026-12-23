@@ -2,6 +2,7 @@
 // Cada cena vira um programa que manda os quadros crus para o FFmpeg (quem chama é o render_cpp.py).
 #pragma once
 #include "movimento.hpp"
+#include "pincel.hpp"
 #include "rosto.hpp"
 #include "texto.hpp"
 #include <atomic>

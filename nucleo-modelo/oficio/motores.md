@@ -30,12 +30,14 @@ Não vêm neste plugin. As de estilo em three.js são do repositório `artemnovi
 | `/dan-koe`, `/minimalistic-graphics`, `/anthropic` | minimalistas |
 | `code-animation-prompts` | repertório de gramáticas de estilo |
 
+**Estilos do núcleo** (C++, neutros, para qualquer canal): `_nucleo\estilos\LEIAME.md` tem o índice, com imagem de cada um.
+
 Conferir se a skill está instalada antes de propor. As cores e fontes finais são as do perfil do canal. Estilo que não está aqui: `estilo-e-personagem.md` + C++.
 
 ## 3. O motor C++
 `_nucleo\motor-cpp\motor\` (biblioteca) e `scripts\render_cpp.py` (comanda). O C++ desenha cada quadro e manda direto para o FFmpeg; não grava imagem no disco. Exemplo completo, com três estilos e um personagem: `_nucleo\motor-cpp\exemplo\`. **Ler o exemplo antes da primeira cena.**
 
-**Projeto** (em `_CLAUDE\motion\cpp\`): `plano.json` (tamanho, fps, cenas com início e fim em segundos do vídeo), `cenas\<id>.cpp` (uma cena por arquivo, com o id do mapa), `biblioteca\*.hpp` (personagens e objetos **aprovados**, copiados da biblioteca do canal).
+**Projeto** (em `_CLAUDE\motion\cpp\`): `plano.json` (tamanho, fps, cenas com início e fim em segundos do vídeo), `cenas\<id>.cpp` (uma cena por arquivo, com o id do mapa), `biblioteca\*.hpp` (personagens e objetos **aprovados**, copiados de `_nucleo\estilos\<nome>\biblioteca-cpp\`).
 
 **Comandos** (`render_cpp.py`):
 - `verificar` (acha o compilador; se faltar, diz o comando de instalação, que só roda com o "sim") · `nova <pasta>`
@@ -47,6 +49,7 @@ Conferir se a skill está instalada antes de propor. As cores e fontes finais s�
 **O que a biblioteca tem**
 - `tela.hpp`: formas (`circulo`, `caixa`, `organica` = curva macia por pontos), `toon` (cor + sombra do lado oposto à luz + contorno), `traco` com grossura variável, `degrade`, `radial`, tinta por função (um "shader" por pixel), recorte por máscara, soma e multiplicação, `brilho`, `desfoca`, `vinheta`, `grao`.
 - `movimento.hpp`: curvas com os nomes do GSAP, `mola` (passa do ponto e assenta), `Trilha` (movimentos somados que nunca param), `Camera` com camadas de profundidade, `piscar`, `ruido`, `sorteio` com semente.
+- `pincel.hpp`: `nanquim` (linha de tinta irregular, que muda com a semente), `pintura` (manchas e pinceladas), `separaCor`.
 - `rosto.hpp`: as 6 expressões em números e `atuacao` (troca com mola).
 - `texto.hpp`: lê um `.ttf` com acentos; letra por letra para animar. Fonte variável sai no peso padrão: usar o arquivo do peso certo.
 - `fala("palavra")`: a hora em que a palavra é dita na cena. Precisa de `"palavras"` no plano apontando para o `palavras.json` da voz **final**.

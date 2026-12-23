@@ -19,7 +19,7 @@ A etapa mais longa e a que mais depende do ofício. Não faz a câmera do vídeo
 - Não trocar o motor de um canal aqui. Item com motor diferente só quando o mapa aprovado diz.
 
 ## Estilo ou personagem novo: um quadro antes de animar
-Se o visual ainda não existe no perfil do canal, siga `estilo-e-personagem.md`: medir a referência (`estilo_medir.py`) → `estilo.md` com números → **um quadro só**, ao lado da referência, corrigido até o usuário dizer "aprovado" → ficha com as 6 expressões → biblioteca do canal. Só então animar. Personagem e cenário sempre originais.
+Se o visual ainda não existe no perfil do canal nem em `_nucleo\estilos\`, siga `estilo-e-personagem.md`: medir a referência (`estilo_medir.py`) → `estilo.md` com números → **um quadro só**, ao lado da referência, corrigido até o usuário dizer "aprovado" → ficha com as 6 expressões → biblioteca do canal. Só então animar. Personagem e cenário sempre originais.
 
 ## Ofício comum
 - Velocidades e curvas do **perfil** (que vence o ofício quando divergir). Elementos entrando rápidos sobre câmera lenta; saídas mais rápidas que entradas; cascata de 2–4 quadros; uma protagonista por vez.

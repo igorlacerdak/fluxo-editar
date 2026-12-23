@@ -79,15 +79,16 @@ def compila(pasta, cena, ws, cxx):
     build = pasta / "_build"; build.mkdir(exist_ok=True); ini, fim = cena["ini"], cena["fim"]
     linhas = "".join(f'  {{{json.dumps(w, ensure_ascii=False)}, {s - ini:.3f}f, {e - ini:.3f}f}},\n' for w, s, e in ws if ini - .05 <= s < fim)
     tempos = "inline const std::vector<Palavra> PALAVRAS{\n" + linhas + "};\n"
-    fonte = pasta / "cenas" / f"{cena['id']}.cpp"; h = hashlib.sha256(tempos.encode() + cxx.encode())
+    fonte = pasta / "cenas" / f"{cena['id']}.cpp"; h = hashlib.sha256(tempos.encode() + cxx.encode() + b"pilha-ok")
     for f in [fonte, *sorted((pasta / "biblioteca").glob("**/*.hpp")), *sorted(MOTOR.glob("*.hpp"))]: h.update(f.name.encode() + f.read_bytes())
     dig = h.hexdigest()[:12]; exe = build / f"{cena['id']}_{dig}.exe"
     if exe.exists(): return exe, dig
     tmp = build / f"{cena['id']}_tempos.hpp"; tmp.write_text(tempos, encoding="utf-8")
     parcial = exe.with_suffix(".parcial.exe")
     # -O3 + instruções desta máquina: é aqui que está a maior parte da velocidade
-    r = subprocess.run([cxx, "-std=c++20", "-O3", "-march=native", "-ffast-math", "-static", "-pthread", f'-DTEMPOS="{tmp.name}"', "-I", str(build), "-I", str(MOTOR), "-I", str(pasta / "biblioteca"), str(fonte), "-o", str(parcial)]
-                       if os.name == "nt" else [cxx, "-std=c++20", "-O3", "-march=native", "-ffast-math", "-pthread", f'-DTEMPOS="{tmp.name}"', "-I", str(build), "-I", str(MOTOR), "-I", str(pasta / "biblioteca"), str(fonte), "-o", str(parcial)],
+    # GCC no Windows alinha a pilha em 16 bytes e grava AVX como se fossem 32: cai de vez em quando. A 2ª opção evita isso.
+    win = ["-static", *([] if "clang" in Path(cxx).name else ["-Wa,-muse-unaligned-vector-move"])] if os.name == "nt" else []
+    r = subprocess.run([cxx, "-std=c++20", "-O3", "-march=native", "-ffast-math", *win, "-pthread", f'-DTEMPOS="{tmp.name}"', "-I", str(build), "-I", str(MOTOR), "-I", str(pasta / "biblioteca"), str(fonte), "-o", str(parcial)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", env=ambiente(cxx), **JANELA)
     if r.returncode: erro(f"{cena['id']} não compilou:\n" + "\n".join(r.stderr.splitlines()[:25]))
     os.replace(parcial, exe)
@@ -109,7 +110,7 @@ def canaliza(exe, args, ff, pasta):
     with tempfile.TemporaryFile() as e1, tempfile.TemporaryFile() as e2:
         a = subprocess.Popen([str(exe), *args], stdout=subprocess.PIPE, stderr=e1, cwd=pasta, **JANELA)
         b = subprocess.Popen(ff, stdin=a.stdout, stderr=e2, cwd=pasta, **JANELA); a.stdout.close(); rb, ra = b.wait(), a.wait()
-        if ra or rb: e1.seek(0); e2.seek(0); erro((e1.read() + b"\n" + e2.read()).decode("utf-8", "replace").strip()[-1500:] or f"códigos {ra}/{rb}")
+        if ra or rb: e1.seek(0); e2.seek(0); erro((e1.read() + b"\n" + e2.read()).decode("utf-8", "replace").strip()[-1500:] or f"códigos {ra}/{rb}" + (" (a cena acessou memória inválida: índice fora da lista?)" if ra in (3221225477, -11) else ""))
 
 
 def tamanho(plano, esc): return tuple(int(plano[k] * esc + .5) // 2 * 2 for k in ("largura", "altura"))

@@ -16,7 +16,7 @@ A recepcionista do fluxo: não edita nada. Mostra onde o vídeo está e abre a e
   3. Grave `~/.claude/fluxo-editar.json`.
   4. Preencha a seção "Máquina" do `ferramentas.md` (sistema, GPU e memória, caminho do Python 3.12, FFmpeg, Node, Git), conferindo na máquina; diga o que falta instalar e não instale nada sem o "sim".
   5. Ofereça criar o primeiro canal (`/editar canais`).
-- **Atualização do plugin:** se `nucleo-modelo/` tiver arquivo que o `_nucleo\` não tem (ofício, script ou a pasta `motor-cpp\`), ofereça copiar só esses. Arquivo que existe nos dois e mudou: mostre a diferença e pergunte; o do estúdio pode ter aprendizados do usuário.
+- **Atualização do plugin:** se `nucleo-modelo/` tiver arquivo que o `_nucleo\` não tem (ofício, script ou as pastas `motor-cpp\` e `estilos\`), ofereça copiar só esses. Arquivo que existe nos dois e mudou: mostre a diferença e pergunte; o do estúdio pode ter aprendizados do usuário.
 
 Antes de tudo, leia `<ESTUDIO>\_nucleo\regras-comuns.md` (uma vez por sessão).
 
@@ -50,7 +50,7 @@ Cada etapa é a skill `ed-<etapa>`. `roteiro`, `assets`, `recorte` e `publicar` 
 6. **Modelo:** lembre, numa linha, o modelo sugerido para a etapa (regras comuns §9).
 
 ## /editar estilo
-O usuário quer um visual novo ("anima nesse estilo", um link ou arquivo de referência), com ou sem vídeo aberto. Pergunte só o que faltar: para qual canal e até 3 referências. Depois siga `_nucleo\oficio\estilo-e-personagem.md` §1 a §3 (medir → `estilo.md` → um quadro até aprovar → ficha do personagem → biblioteca do canal). Termina na biblioteca aprovada; animar é da `ed-animar`. Baixar a referência segue as regras comuns.
+O usuário quer um visual novo ("anima nesse estilo", um link ou arquivo de referência), com ou sem vídeo aberto. Primeiro mostre os prontos em `_nucleo\estilos\LEIAME.md`. Para criar, pergunte só o que faltar (até 3 referências); não pergunte o canal: estilo é neutro e serve a todos. Depois siga `_nucleo\oficio\estilo-e-personagem.md` §1 a §3 (medir → `estilo.md` → um quadro até aprovar → ficha do personagem → `_nucleo\estilos\<nome>\`). Termina na biblioteca aprovada; animar é da `ed-animar`. Baixar a referência segue as regras comuns.
 
 ## /editar motores
 Mostre a tabela "qual motor para cada cena" e os estilos prontos (`_nucleo\oficio\motores.md` §1 e §2), curta, e recomende um para o que o usuário descreveu.

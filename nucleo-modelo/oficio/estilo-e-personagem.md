@@ -1,12 +1,14 @@
 # Estilo a partir de referência, personagem e história
 
-Para quando o vídeo pede um visual que nenhum motor ou skill dá pronto. Vale para qualquer motor; com desenho 2D o caminho normal é o C++ (`motores.md`). Ideia de partida: o vídeo do canal LABS sobre animação com C++ e FFmpeg (youtube.com/watch?v=bcSQOIU7Jrk); o código e as regras daqui são próprios.
+Antes de criar: ver os estilos já aprovados em `_nucleo\estilos\` (índice no `LEIAME.md` de lá). Eles são neutros e servem a qualquer canal.
+
+Para quando o vídeo pede um visual que nenhum motor, skill ou estilo pronto dá. Vale para qualquer motor; com desenho 2D o caminho normal é o C++ (`motores.md`). Ideia de partida: o vídeo do canal LABS sobre animação com C++ e FFmpeg (youtube.com/watch?v=bcSQOIU7Jrk); o código e as regras daqui são próprios.
 
 **Limite:** a referência ensina a **gramática** (grossura de linha, luz, ritmo). Personagem, cenário, logotipo e história são sempre originais. Não recriar personagem de outra pessoa nem pedir "igual ao do fulano".
 
 ## 1. Medir o estilo
 1. O usuário escolhe até **3 vídeos** do mesmo estilo. No primeiro teste, evitar estilo realista: desenho com contorno, papel, vetor e pixel saem melhor.
-2. `estilo_medir.py <videos> --saida <pasta>`: paleta com porcentagem, saturação, grossura do traço, cor chapada ou com textura, duração dos planos, quanto a imagem se move. Movimento de câmera em detalhe: `ref_medir.py`.
+2. `estilo_medir.py <videos> --saida <pasta>` (`--ini`/`--fim` em segundos pulam abertura e créditos): paleta, também por **clima** (trechos com a mesma luz) com porcentagem, saturação, grossura do traço, cor chapada ou com textura, duração dos planos, quanto a imagem se move. Movimento de câmera em detalhe: `ref_medir.py`.
 3. Olhar a folha e completar o que a máquina não vê: **de que lado vem a luz**, quantos tons tem a sombra, forma dos olhos e da cabeça, proporção do corpo, profundidade do cenário, enquadramentos, como as coisas entram e saem.
 4. Escrever `estilo.md`. Tudo com número; "bonito" e "moderno" não ajudam a desenhar.
 
@@ -23,7 +25,7 @@ Movimento: entrada __ quadros, passa do ponto __%, saída __
 Texto na tela: fonte __, tamanho __, posição __
 Nunca: ...
 ```
-Guardar em `canais\<canal>\perfil\estilos\<nome>\` (`estilo.md`, medidas, folhas).
+Guardar em `_nucleo\estilos\<nome>\` (`estilo.md`, quadro, ficha). O estilo é **neutro**: sem nome, cor de marca nem fonte de um canal. Só vai para `canais\<canal>\perfil\estilos\` se o usuário pedir um estilo exclusivo.
 
 ## 2. Um quadro só, até aprovar
 Nada de animar antes disto. É aqui que o estilo se ganha ou se perde, e um quadro custa segundos.
@@ -35,7 +37,7 @@ Nada de animar antes disto. É aqui que o estilo se ganha ou se perde, e um quad
    4. **Sombra no chão**, senão o personagem flutua.
    5. **Silhueta:** pintado todo de preto, ainda se reconhece?
    6. **Contraste:** o personagem se separa do fundo por claridade, não só por cor.
-3. Mostrar ao usuário. Só com o "aprovado" o personagem, cada objeto e o cenário viram arquivos separados em `canais\<canal>\perfil\biblioteca-cpp\` e as medidas finais voltam para o `estilo.md`.
+3. Mostrar ao usuário. Só com o "aprovado" o personagem, cada objeto e o cenário viram arquivos separados em `_nucleo\estilos\<nome>\biblioteca-cpp\` e as medidas finais voltam para o `estilo.md`.
 
 ## 3. Ficha do personagem
 Folha com frente e 3/4, e as **6 expressões**: neutro, feliz, bravo, assustado, triste, desconfiado. Aprovar a folha antes de animar.

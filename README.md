@@ -56,7 +56,18 @@ HyperFrames ou Remotion é o motor padrão de cada canal. Uma cena pode usar out
 - **three.js:** por skills de estilo instaladas à parte.
 - **Blender:** opcional, para 3D elaborado.
 
-`/editar motores` recomenda um para a sua cena. `/editar estilo` mede até 3 referências (cores, traço, cortes, movimento), desenha um quadro só até você aprovar e guarda o personagem na biblioteca do canal. As referências ensinam a gramática; personagem e cenário são sempre originais.
+`/editar motores` recomenda um para a sua cena. `/editar estilo` mede até 3 referências (cores, traço, cortes, movimento), desenha um quadro só até você aprovar e guarda o estilo em `_nucleo/estilos/`, neutro, para usar em qualquer canal. As referências ensinam a gramática; personagem e cenário são sempre originais.
+
+### Estilos prontos
+
+| `tinta-de-madrugada` | `contorno-coral` |
+|---|---|
+| ![Senhor e peixe na lavanderia, tinta áspera e azul acinzentado](nucleo-modelo/estilos/tinta-de-madrugada/ficha.png) | ![Menina do farol, linha preta firme e pele coral](nucleo-modelo/estilos/contorno-coral/ficha.png) |
+| tinta áspera, humor seco, 12 desenhos por segundo | linha preta firme, céu coral, noite azul com luz quente |
+
+Cada um traz os números do estilo, a biblioteca C++ e as cenas de um vídeo de exemplo com som. Peça "faz no estilo contorno-coral". Personagens e histórias são originais; a referência medida está creditada no `estilo.md` de cada um.
+
+**Já usa a 1.1.0?** Atualize também `scripts/render_cpp.py` e `motor-cpp/` no seu `_nucleo`: a versão antiga podia fechar sozinha no Windows. O `/editar` oferece copiar.
 
 A ideia do motor C++ partiu [deste vídeo do canal LABS](https://www.youtube.com/watch?v=bcSQOIU7Jrk). O código e os guias daqui foram escritos do zero.
 

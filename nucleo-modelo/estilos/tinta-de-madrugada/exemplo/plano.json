@@ -1,0 +1,1 @@
+{"largura": 1920, "altura": 1080, "fps": 24, "cenas": [{"id": "cn01", "ini": 0, "fim": 4}, {"id": "cn02", "ini": 4, "fim": 5.5}, {"id": "cn03", "ini": 5.5, "fim": 7.25}, {"id": "cn04", "ini": 7.25, "fim": 10}, {"id": "cn05", "ini": 10, "fim": 12.25}], "audio": "som.wav"}
