@@ -15,6 +15,7 @@ Sem referências, o Claude anima "no médio". Com elas, ele mede o que a pessoa 
 
 ## 3. Medir (o que se sente)
 - **Câmera:** zoom, deslocamento e giro quadro a quadro, por fluxo óptico e uma transformação afim global (pontos rastreados + RANSAC). Mostra se a câmera para ou continua andando, e com que curva.
+- **Cores, traço, textura e ritmo de corte:** `scripts\estilo_medir.py`. Para virar um estilo desenhado, siga `estilo-e-personagem.md`.
 - **Elementos:** o fluxo óptico menos o que a câmera explica. Mostra o que se move por conta própria.
 - **Fades e brilho:** diferença de imagem entre quadros (fade não gera fluxo óptico).
 - **Curvas:** para cada movimento marcante, do primeiro quadro parado antes ao primeiro parado depois, compare a curva medida com as curvas do GSAP (`power2.out`, `expo.out`, `power4.in`…) e anote a mais parecida e a duração em frames.

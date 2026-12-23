@@ -31,6 +31,9 @@ Ambiente do fluxo: `<ESTUDIO>\_nucleo\.venv\` (criado na primeira `ed-preparar`,
 | Biblioteca de trechos aprovados | `biblioteca\video\indice.json` | copiar, nunca mover; contar os usos | assets |
 | Animação (HTML) | **HyperFrames** (CLI `node <pasta da skill hyperframes>\scripts\plugin-cli.mjs`) | o `canal.md` escolhe | animar, camera, render |
 | Animação (React) | **Remotion** (`editor\` do canal) | o `canal.md` escolhe | animar, camera, render |
+| Animação desenhada (C++) | **motor C++ do núcleo** (`motor-cpp\motor\`) + g++ (WinLibs) + FFmpeg | `scripts\render_cpp.py`; guia `oficio\motores.md` | animar, render |
+| Animação 3D leve (three.js) | skills de estilo (`/roblox`, `/minecraft`, `/low-poly`…) | lista em `oficio\motores.md` §2 | animar |
+| Medir um estilo (cores, traço, cortes) | OpenCV | `scripts\estilo_medir.py`; guia `oficio\estilo-e-personagem.md` | perfil, animar |
 | Repertório de estilos | `code-animation-prompts` | gramática, nunca as cores | mapa, animar |
 | Efeitos e trilhas | índice único `sons\indice.json` sobre as 3 bibliotecas | Mixkit / Freesound para o que faltar, com o "sim" | som |
 | Loudness final | FFmpeg `loudnorm` em duas passadas | −14 LUFS, ≤ −1 dBTP | render |

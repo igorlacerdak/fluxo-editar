@@ -20,9 +20,10 @@ Lidas uma vez por sessão por todas as skills de edição, de **todos os canais*
   - `pautas\`: ideias e roteiros feitos pela `ed-roteiro` antes de virar projeto;
   - `perfil\` (ou o caminho que o `canal.md` indicar): o gosto do canal (`identidade.md`, `estilo-motion.md`, `estilo-camera.md`, `estilo-cortes.md`, `estilo-som.md`, `catalogo.md`, `referencias\`, `analises\`, `pecas\`).
 - **Projetos:** ficam onde cada canal já guarda (ver `canal.md`). Cada vídeo tem `_CLAUDE\projeto.json` com **canal** e **tipo**.
-- **Motor de animação: o do canal e do tipo** (`canal.md`). As opções são HyperFrames e Remotion. Não trocar o motor de um canal sem testar o mesmo trecho nos dois e o usuário escolher.
+- **Motor de animação: o do canal e do tipo** (`canal.md`). As opções para o canal são HyperFrames e Remotion. Não trocar o motor de um canal sem testar o mesmo trecho nos dois e o usuário escolher.
   - **HyperFrames:** antes de construir ou renderizar, ler a skill `hyperframes`. CLI: `node <pasta da skill hyperframes>\scripts\plugin-cli.mjs <comando>`, dentro do projeto.
   - **Remotion:** ler a skill `remotion-best-practices`. O projeto Remotion é o do canal (`editor\`); composições novas entram lá com o nome do vídeo.
+  - **Motor por item:** o mapa aprovado pode dar a um item outro motor (C++ para desenho 2D, pincel e partículas; three.js pelas skills de estilo; Blender opcional). Quando usar cada um: `oficio\motores.md`. O padrão do canal não muda por isso.
   - Versão do motor fixa por vídeo, anotada no estado.
 
 ## 1. Tipos de vídeo

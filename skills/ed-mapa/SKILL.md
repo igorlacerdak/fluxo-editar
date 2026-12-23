@@ -32,6 +32,8 @@ Um script (`seq_fala.py`) converte transcrição e gestos para o tempo da sequê
 | `cnNN` | cena de personagens (plano da shot list) | `animado` |
 Respiro com fala do jogo em outra língua já entra no mapa com legenda traduzida (o perfil do canal diz o layout).
 
+**Motor por item:** o padrão é o do canal e não precisa ser escrito. Quando outro explica melhor (personagem desenhado, pincel, milhares de partículas → C++; mundo de jogo 3D → skill three.js), anote `motor: cpp` ou `motor: /roblox` no item, com o porquê em meia linha; a tabela está em `_nucleo\oficio\motores.md` §1. O usuário aprova junto com o mapa. Visual novo para o canal: avise que haverá um quadro de prova antes de animar.
+
 ## 4. Trechos e storyboard
 - Defina o **fim do gancho**, os blocos e o fechamento; confirme numa linha ("Gancho até 0:12. Confere?").
 - **Gancho primeiro, quase frase a frase, com storyboard:** fala e gesto (gatilho com tempo) · conceito · camadas (atrás / pessoa / frente, ou fundo / meio / frente) · presa a (rosto, mão, solta) · batidas (viram som) · vida (movimento secundário) · saída (direção).
@@ -49,7 +51,7 @@ Respiro com fala do jogo em outra língua já entra no mapa com legenda traduzid
 - **rosto:** a fala do usuário é o roteiro ("vou dar um zoom" → faz isso na palavra). **O gesto é o gatilho**: a interação nasce do gesto. Elemento solto só em tela cheia. Área proibida: boca e olhos. Camada "atrás" ou órbita → `precisa_recorte = sim`. Fundo `quarto` ou `estudio` (estúdio exige recorte + placa do quarto vazio). Legenda contínua ou só ênfase: decidir com o usuário no 1º vídeo e anotar no perfil.
 - **narrado:** sem apresentador, **a tela nunca fica vazia nem parada**. Fato antes de imagem: a coisa exata, na época certa. Animação onde explica melhor que uma foto (processo, força, corte interno, comparação, número, mapa, linha do tempo); foto onde o real importa. 2.5D marcado só no gancho e em 3–5 itens. Itens começam e terminam em fronteira de frase ou palavra-chave; animação 2–12 s. **Vídeo já montado** (`fonte.origem_voz = video_pronto`): o vídeo é a base; o mapa só acrescenta por cima (HUD, setas presas ao rastreio, cartelas, telas cheias de respiro) e marca onde a base está fraca (parada, repetida, escura) para trocar por `gp` ou `mo`.
 - **corte:** o rosto de terceiros fica no centro do enquadramento; elementos (HUD, setas, círculos, etiquetas) apontam para o que é dito; tela dividida com gameplay quando o assunto é o jogo. Sem imagem de IA sobre gameplay.
-- **animado:** a lista de planos (`cnNN`) do roteiro é a base; cada plano com personagens, ação, câmera dentro da cena, mudança a cada 1,5–2 s.
+- **animado:** a lista de planos (`cnNN`) do roteiro é a base; cada plano com personagens, ação, **expressão de cada um** (neutro, feliz, bravo, assustado, triste, desconfiado) e a palavra em que ela muda, câmera dentro da cena, mudança a cada 1,5–2 s.
 
 ## 6. Duração e sincronia
 Elemento que representa uma palavra entra **na palavra**; com texto, segura ~1–1,5 s depois. Borda junto com corte usa o **tempo exato do corte**. Interação presa a gesto começa no início do gesto.

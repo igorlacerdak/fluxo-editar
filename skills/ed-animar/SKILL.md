@@ -1,20 +1,25 @@
 ---
 name: ed-animar
-description: "Constrói as animações e interações aprovadas no mapa de um vídeo do usuário, no motor do canal (HyperFrames ou Remotion): interações presas aos gestos (rosto), telas cheias, sobreposições, fotos anotadas, HUD sobre cortes, cenas de personagens (animado). Pode ir por trecho. Use em /ed-animar, após a ed-assets ou a ed-recorte."
+description: "Constrói as animações e interações aprovadas no mapa de um vídeo do usuário, no motor do canal (HyperFrames ou Remotion) ou no do item (C++, three.js): interações presas aos gestos (rosto), telas cheias, sobreposições, fotos anotadas, HUD sobre cortes, cenas de personagens (animado). Pode ir por trecho. Use em /ed-animar, após a ed-assets ou a ed-recorte."
 ---
 
 # ed-animar
 
 A etapa mais longa e a que mais depende do ofício. Não faz a câmera do vídeo (ed-camera) nem o som (ed-som), mas anota os eventos para eles.
 
-- **Lê:** itens do mapa, a fala com tempo por palavra, rastreio, recorte, mídia, **perfil inteiro do canal** (`identidade.md`, `estilo-motion.md`, `catalogo.md`, `pecas\`), `_nucleo\oficio\oficio-motion.md` e `etapa-motion-render.md`; HyperFrames: `_nucleo\oficio\hyperframes.md` + skill `hyperframes`; Remotion: skill `remotion-best-practices` + o `editor\` do canal.
+- **Lê:** itens do mapa, a fala com tempo por palavra, rastreio, recorte, mídia, **perfil inteiro do canal** (`identidade.md`, `estilo-motion.md`, `catalogo.md`, `pecas\`), `_nucleo\oficio\oficio-motion.md` e `etapa-motion-render.md`; HyperFrames: `_nucleo\oficio\hyperframes.md` + skill `hyperframes`; Remotion: skill `remotion-best-practices` + o `editor\` do canal; item com outro motor no mapa: `_nucleo\oficio\motores.md`; personagem ou estilo novo: `estilo-e-personagem.md`.
 - **Escreve:** os projetos de animação em `_CLAUDE\motion\` (ou composições no `editor\` do canal, com o nome do vídeo), `_CLAUDE\motion\eventos_som.json`, bloco `animacoes`.
 - **Próximo passo:** `/ed-camera` (ou `/ed-render` no tipo `animado`)
 
-## Motor (do `canal.md`)
+## Motor (do `canal.md`, ou o do item no mapa)
 - **HyperFrames:** versão fixa no estado; `check` → `snapshot` → olhar. Armadilhas em `hyperframes.md` (fromTo com partida explícita e `lazy: false`; `immediateRender: false` quando o "from" é visível; sem tweens sobrepostos na mesma propriedade; `transformOrigin` por `tl.set`; tween relativo recusado pelo `check`; CSS embutido; folga no texto com gradiente; `data-motion-blur-tier="filter"`; nada de `backdrop-filter` em card com texto; margem de ~1/255 ao comparar renders).
 - **Remotion:** composições no projeto do canal, reaproveitando o que existe (componentes de movimento, molas, cascatas, grão e vinheta que o canal já tenha). Tudo em função de `useCurrentFrame()`, nada de tempo real nem aleatório sem semente. Render mudo; áudio pelo FFmpeg na `ed-render`.
-- Não trocar o motor de um canal aqui.
+- **C++** (desenho 2D com personagem, pincel, partículas, estilo próprio): projeto em `_CLAUDE\motion\cpp\`, uma cena por arquivo com o id do mapa; `render_cpp.py nova` → `prova` → `rascunho`. Ler `motores.md` §3 e o exemplo `_nucleo\motor-cpp\exemplo\` antes da primeira cena. Personagens saem de `perfil\biblioteca-cpp\` do canal.
+- **three.js:** pela skill do estilo (`motores.md` §2), ex.: `/roblox`. **Blender:** opcional, só com o "sim" do usuário.
+- Não trocar o motor de um canal aqui. Item com motor diferente só quando o mapa aprovado diz.
+
+## Estilo ou personagem novo: um quadro antes de animar
+Se o visual ainda não existe no perfil do canal, siga `estilo-e-personagem.md`: medir a referência (`estilo_medir.py`) → `estilo.md` com números → **um quadro só**, ao lado da referência, corrigido até o usuário dizer "aprovado" → ficha com as 6 expressões → biblioteca do canal. Só então animar. Personagem e cenário sempre originais.
 
 ## Ofício comum
 - Velocidades e curvas do **perfil** (que vence o ofício quando divergir). Elementos entrando rápidos sobre câmera lenta; saídas mais rápidas que entradas; cascata de 2–4 quadros; uma protagonista por vez.
@@ -39,7 +44,7 @@ A etapa mais longa e a que mais depende do ofício. Não faz a câmera do vídeo
 
 ## Ciclo
 1. Construir (por item ou por trecho: "o gancho", "do mo08 ao mo15").
-2. Conferir: `check`/lint, quadros-chave (entrada, ápice, saída) e **olhar**: lugar certo, legível, nada encoberto, borda do recorte limpa.
+2. Conferir: `check`/lint, quadros-chave (entrada, ápice, saída) e **olhar**: lugar certo, legível, nada encoberto, borda do recorte limpa. Cena desenhada (`cn`, C++): folha de prova, revisão ampliada e outro agente como diretor de animação, no máximo 2 rodadas (`estilo-e-personagem.md` §6).
 3. Renderizar só o que é renderizado por item (telas cheias do `narrado`, em fila, segundo plano, versão no nome). No `rosto`, `corte` e `animado`, o render sai inteiro na `ed-render`; mostrar aqui só um trecho em 540p se o usuário pedir.
 4. **Eventos para o som** em `eventos_som.json`: tempo, tipo em palavras livres (`card_cai_na_palma`, `carimbo`, `cursor_clica`), força, duração, descrição. Movimento de "vida" não é evento.
 5. Registrar no estado: arquivo, versão, direção da saída, eventos.

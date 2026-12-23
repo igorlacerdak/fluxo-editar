@@ -20,6 +20,7 @@ Diga numa linha qual modo vai rodar e por quê.
 2. **Montar, pelo motor do canal:**
    - HyperFrames (`rosto`): `check` sem erros, render em segundo plano (referência: 44,6 s em 1080p ≈ 7 min).
    - Remotion (quando o `canal.md` escolhe Remotion): render mudo pelo projeto do canal.
+   - C++ (itens com `motor: cpp`): `render_cpp.py rascunho` ou `final` no projeto `_CLAUDE\motion\cpp\`, em segundo plano; ajuste numa cena = `--so <id>`. Vídeo todo em C++ já sai junto; misturado, cada cena entra como clipe do item, ou por cima com `"alfa": true` (referência: ~6 s de render por segundo em 1080×1920, 30 fps, com 16 núcleos).
    - Montagem por itens (`narrado` montado com FFmpeg): pelo mapa, um item depois do outro, re-encodando (nunca concat sem re-encode), **sem buracos** (item faltando vira cartela "FALTANDO" e aviso), corte seco entre itens.
    - Tempo em quadros inteiros, convertidos num lugar só (`tempo.py`).
 3. **Áudio:** rascunho = voz (crossfades de 2 quadros nas junções); respiro com som do jogo (clipe `_som`) entra com esse som (~−20 LUFS): respiro mudo pareceu erro ao usuário. Final = mixagem da `ed-som`, juntada por FFmpeg (`-c:v copy` quando o vídeo já está pronto), AAC 48 kHz 192 kbps.

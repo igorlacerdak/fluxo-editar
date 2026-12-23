@@ -45,7 +45,20 @@ O plugin traz só os modelos. Tudo o que é seu (canais, perfis, aprendizados, �
 - **Motor de animação**, um dos dois, escolhido por canal:
   - HyperFrames (a skill `hyperframes` instalada);
   - [Remotion](https://www.remotion.dev/) (as skills `remotion-*` ajudam).
+- Opcional, **motor C++** (já vem no plugin, sem dependências): precisa só de um compilador (`g++` ou `clang++`). No Windows: `winget install BrechtSanders.WinLibs.POSIX.UCRT`.
 - Opcional: Voice Studio/OmniVoice ou ElevenLabs para voz gerada; Demucs para separar voz e música; `yt-dlp` para trechos de vídeo.
+
+## Motores de animação
+
+HyperFrames ou Remotion é o motor padrão de cada canal. Uma cena pode usar outro quando ele explica melhor:
+
+- **C++ + FFmpeg:** personagem 2D com expressões, pincel e nanquim, partículas, estilos próprios. Biblioteca em `nucleo-modelo/motor-cpp/motor/` e exemplo com três estilos em `motor-cpp/exemplo/`. Testado só no Windows.
+- **three.js:** por skills de estilo instaladas à parte.
+- **Blender:** opcional, para 3D elaborado.
+
+`/editar motores` recomenda um para a sua cena. `/editar estilo` mede até 3 referências (cores, traço, cortes, movimento), desenha um quadro só até você aprovar e guarda o personagem na biblioteca do canal. As referências ensinam a gramática; personagem e cenário são sempre originais.
+
+A ideia do motor C++ partiu [deste vídeo do canal LABS](https://www.youtube.com/watch?v=bcSQOIU7Jrk). O código e os guias daqui foram escritos do zero.
 
 ## Usar com outra IA
 

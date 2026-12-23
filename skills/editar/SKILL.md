@@ -1,6 +1,6 @@
 ---
 name: editar
-description: "Ponto de entrada de um fluxo de edição de vídeo com o Claude, para vários canais e tipos (rosto/webcam, narrado, corte, animado): mostra onde o vídeo está e abre a skill ed-* certa. Também abre um vídeo novo, com o caminho do material (gravação, narração, vídeo pronto) ou do zero (caça o tema e escreve o roteiro), e aplica os aprendizados (/editar aprendizados). Use em /editar, ao abrir ou retomar qualquer vídeo, depois de um /clear, ou quando o usuário perguntar em que pé está um vídeo."
+description: "Ponto de entrada de um fluxo de edição de vídeo com o Claude, para vários canais e tipos (rosto/webcam, narrado, corte, animado): mostra onde o vídeo está e abre a skill ed-* certa. Também abre um vídeo novo, com o caminho do material (gravação, narração, vídeo pronto) ou do zero (caça o tema e escreve o roteiro), aplica os aprendizados (/editar aprendizados) e cria um estilo de animação novo a partir de referências (/editar estilo). Use em /editar, ao abrir ou retomar qualquer vídeo, depois de um /clear, ou quando o usuário perguntar em que pé está um vídeo."
 ---
 
 # editar
@@ -16,7 +16,7 @@ A recepcionista do fluxo: não edita nada. Mostra onde o vídeo está e abre a e
   3. Grave `~/.claude/fluxo-editar.json`.
   4. Preencha a seção "Máquina" do `ferramentas.md` (sistema, GPU e memória, caminho do Python 3.12, FFmpeg, Node, Git), conferindo na máquina; diga o que falta instalar e não instale nada sem o "sim".
   5. Ofereça criar o primeiro canal (`/editar canais`).
-- **Atualização do plugin:** se `nucleo-modelo/` tiver arquivo que o `_nucleo\` não tem (ofício ou script novo), ofereça copiar só esses. Arquivo que existe nos dois e mudou: mostre a diferença e pergunte; o do estúdio pode ter aprendizados do usuário.
+- **Atualização do plugin:** se `nucleo-modelo/` tiver arquivo que o `_nucleo\` não tem (ofício, script ou a pasta `motor-cpp\`), ofereça copiar só esses. Arquivo que existe nos dois e mudou: mostre a diferença e pergunte; o do estúdio pode ter aprendizados do usuário.
 
 Antes de tudo, leia `<ESTUDIO>\_nucleo\regras-comuns.md` (uma vez por sessão).
 
@@ -49,6 +49,12 @@ Cada etapa é a skill `ed-<etapa>`. `roteiro`, `assets`, `recorte` e `publicar` 
 5. **Uma etapa por vez.** Não encadear etapas sozinho e não dar `/clear` (isso é sempre do usuário).
 6. **Modelo:** lembre, numa linha, o modelo sugerido para a etapa (regras comuns §9).
 
+## /editar estilo
+O usuário quer um visual novo ("anima nesse estilo", um link ou arquivo de referência), com ou sem vídeo aberto. Pergunte só o que faltar: para qual canal e até 3 referências. Depois siga `_nucleo\oficio\estilo-e-personagem.md` §1 a §3 (medir → `estilo.md` → um quadro até aprovar → ficha do personagem → biblioteca do canal). Termina na biblioteca aprovada; animar é da `ed-animar`. Baixar a referência segue as regras comuns.
+
+## /editar motores
+Mostre a tabela "qual motor para cada cena" e os estilos prontos (`_nucleo\oficio\motores.md` §1 e §2), curta, e recomende um para o que o usuário descreveu.
+
 ## /editar aprendizados
 Siga a seção 7 das regras comuns. Diga, para cada linha, se ela vai para o **canal** (perfil ou `canal.md`) ou para o **núcleo** (melhora todos os canais).
 
@@ -59,6 +65,6 @@ Liste os canais (`<ESTUDIO>\canais\*\canal.md`): idioma, tipos, onde ficam os pr
 O fluxo do tipo do vídeo, uma linha por etapa, e o ciclo: a cada etapa, `/clear` e `/editar`.
 
 ## Regras
-- Não editar vídeo nem rodar scripts de etapa (exceto o `estado.py status`).
+- Não editar vídeo nem rodar scripts de etapa (exceto o `estado.py status` e, no `/editar estilo`, o `estilo_medir.py` e as provas do `render_cpp.py`).
 - Nunca mover, renomear ou apagar arquivos do projeto.
 - Falar com o usuário em português, de forma curta.

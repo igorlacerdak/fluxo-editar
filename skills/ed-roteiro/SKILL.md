@@ -34,7 +34,7 @@ Se o `canal.md` diz que o roteiro é feito **fora do fluxo**, avise e só siga s
   - no fim: lista de termos com pronúncia, fontes para a descrição e, se o canal faz, os Shorts derivados (trecho e gancho de cada um).
 - **rosto:** uma **pauta**, não um texto para ler: o gancho escrito palavra por palavra, os tópicos na ordem, as frases-chave, e onde um gesto pode puxar uma interação ("abre as mãos → o logo aparece"). Lembrar a "nota de edição" falada para pedidos durante a gravação.
 - **corte:** a pauta de mineração: vídeos de origem candidatos (link, canal, duração, por que), os trechos prováveis com o tempo e a frase de abertura, e as regras de uso do `canal.md`.
-- **animado:** narrador e falas do elenco por personagem, com emoção, e a lista de planos (`cn01`…) com ação e mudança a cada 1,5–2 s, no método do canal.
+- **animado:** narrador e falas do elenco por personagem, com emoção, e a lista de planos (`cn01`…) com ação e mudança a cada 1,5–2 s, no método do canal. História curta de fato real: estrutura em `_nucleo\oficio\estilo-e-personagem.md` §4 (o absurdo na primeira frase, "só que…", final inesperado), sem passar por cima do método do canal.
 
 ## 4. Revisão
 Mostre o roteiro (ou o gancho e a estrutura primeiro, quando for longo) e peça a revisão. Ajuste só o que o usuário pedir; versões novas com `_v02`. Aprovado: marque a etapa `concluido` e grave no estado o caminho do roteiro, a duração prevista, a lista de termos e, no `narrado`, a tabela de emoções por bloco. Anote aprendizados (regras comuns §6).
