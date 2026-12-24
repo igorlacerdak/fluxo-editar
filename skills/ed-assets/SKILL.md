@@ -44,9 +44,9 @@ Só nos canais e tipos em que o `canal.md` permite (seção "Vídeo de terceiros
 4. **Mostrar:** folha de contato com 3 quadros por trecho (início, meio, fim) e, embaixo: id, número, fonte, link, licença, resolução, tempos. O usuário escolhe por número.
 5. **Baixar:** lista (trecho, fonte, licença, tempos, tamanho estimado) e o "sim". Só os trechos (`yt-dlp --download-sections`), na melhor qualidade, sem áudio; nunca o vídeo inteiro sem necessidade. Script `baixar_trechos.py` (núcleo): grava os arquivos, os créditos e as linhas do `fontes.json`.
 6. **Biblioteca:** depois do vídeo aprovado, pergunte quais trechos vão para a biblioteca. Cada um é **copiado** para `biblioteca\video\<jogo-ou-tema>\` com uma linha no `indice.json`: arquivo, o que mostra (uma frase), jogo/tema, tempos na origem, resolução, fonte, link, licença, crédito, vídeos em que já entrou. Reusar um trecho conta o uso; repetir o mesmo trecho no mesmo canal em menos de ~5 vídeos: avisar.
-7. **Aprendizados do A05:**
+7. **Trechos de gameplay:**
    - Cada gpNN sai desta etapa com **clipe + ini** (ponto de entrada) gravados no estado, escolhidos fugindo de HUD do jogo (menus, legenda, roda de armas) e de fades.
-   - Item com sobreposição em ponto fixo (círculo, rótulo): **rastrear o alvo já aqui** (`rastrear.py`), conferindo o alvo ampliado (recorte 2×): o ponto mais brilhante do quadro engana (lanterna em vez do celular, A05).
+   - Item com sobreposição em ponto fixo (círculo, rótulo): **rastrear o alvo já aqui** (`rastrear.py`), conferindo o alvo ampliado (recorte 2×): o ponto mais brilhante do quadro engana (lanterna em vez do celular).
    - Clipe pedido que não foi achado: anotar a falta aqui, não deixar para a animação descobrir.
    - Respiro de som ("o rádio chiando") se escolhe **ouvindo** (espectro) e vendo a fonte do som na tela, não pela imagem.
    - Na folha, olhar os **cantos ampliados**: marca de placa de captura e logo discreto de canal passam batido no quadro pequeno.

@@ -7,14 +7,19 @@ Leia antes: `oficio-motion.md`, `hyperframes.md` (ou o guia da ferramenta escolh
 
 ## Ciclo
 1. **Por item do plano:** conceito, storyboard, texto da tela, formato, palavras-gatilho, intenção da câmera.
-2. **Tempo:** o tempo 0 da animação é o início dela na sequência; cada gatilho entra em `tempo_da_palavra − início`.
+2. **Tempo:** o tempo 0 da animação é o início dela na sequência; cada gatilho entra em `tempo_da_palavra − início`, com o tempo da palavra lido do `palavras.json` da **narração final**, nunca do mapa (o mapa pode estar mais de 1 s fora).
 3. **Construir:**
    - **Storyboard:** quando houver, é a especificação aprovada. O que não der para fazer como descrito vai explicado no resumo.
    - **Tela cheia:** cena completa, com o fundo e a câmera virtual que o perfil pede (aproximação e deriva sempre em paralelo), chegada já em movimento e saída própria.
-   - **Sobreposição:** fundo transparente, só os elementos. Na lateral, os elementos ficam do lado oposto ao rosto.
+   - **Sobreposição:** fundo transparente, só os elementos. Na lateral, os elementos ficam do lado oposto ao rosto. Sobre gameplay, a prévia usa o `ini` que a etapa assets gravou e confere o clipe inteiro.
+   - **Faixa de legenda** (narrado com legenda embaixo, y 864–950 em 1080p): o conteúdo principal fica acima de ~840, inclusive o das peças-base.
+   - **"Mundos" que atravessam vários itens** (quebra-cabeça, rede, ondas): um componente só com deslocamento por item, para emendar sem salto e uma correção valer para todos.
+   - **Print com data que contradiz a fala** (matéria antiga sob "desde o lançamento"): recortar só a manchete e avisar o usuário.
    - **Saída marcada com a direção** ("para cima", "lateral esquerda"): a câmera usa isso para chegar na mesma direção depois do corte.
    - **Eventos para o som** anotados na construção (ver `hyperframes.md`).
-4. **Conferir:** check, snapshots dos momentos-chave, olhar.
+   - **Personagem de arte oficial recortado:** SAM 2.1, com pontos também nas mãos e no que elas seguram; conferir sobre fundo verde.
+   - **Câmera que afasta sobre cena SVG** (Remotion) pode deixar resto de desenho do quadro anterior: `key` por quadro no contêiner da câmera e conferir o fim do movimento em passos de 0,1 s.
+4. **Conferir:** check, snapshots dos momentos-chave, olhar. Depois de corrigir um item, refazer **todos** os stills dele antes da folha, para não misturar antes e depois.
 5. **Renderizar** em fila, em segundo plano, com versão no nome.
 6. **Conferir o arquivo:** resolução, taxa, número de frames igual à duração do item, transparência na sobreposição, um ou dois quadros, a última letra de toda palavra com gradiente.
 7. **Registrar** no estado do vídeo: arquivo, versão, trilha e eventos. Um script confere tudo isso e recusa o que não bater.

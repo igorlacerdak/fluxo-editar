@@ -59,6 +59,8 @@ O `_CLAUDE\projeto.json` cresce muito. Ler e mudar sempre pelo script `scripts\e
 - `estado.py <pasta> <bloco>` (`--json` para o bloco inteiro), `--item <id>`;
 - `--set <caminho> <valor>`, `--etapa <etapa>=<status>`, `--pendencia <etapa> "<texto>"`, `--resolver <id>`.
 
+O valor de um `--set` grande vai num JSON no **scratchpad** da sessão, nunca em `/tmp`: no Git Bash o `/tmp` de um programa não é o do outro, e a leitura pode vir vazia e apagar o bloco.
+
 Status: `pendente`, `em_andamento`, `aguardando_aprovacao`, `aguardando_usuario`, `concluido`, `nao_precisa`.
 Os tempos ficam no **tempo da fonte**: da gravação (`rosto`), da narração final (`narrado`) ou do vídeo longo (`corte`). Ids estáveis: `s001` (segmento), `inNN` (interação), `moNN` (animação), `imgNNN` (imagem), `iaNN` (imagem de IA), `camNN`, `sfxNN`.
 

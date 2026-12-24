@@ -1,6 +1,6 @@
 {
   "name": "fluxo-editar",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Fluxo de edição de vídeo com o Claude, em português: /editar mostra onde o vídeo está e abre a etapa certa (iniciar, roteiro, preparar, cortes, mapa, assets, recorte, animar, câmera, render, som, publicar). Para webcam, narração, cortes e animação, em vários canais.",
   "author": { "name": "Igor Lacerda" },
   "license": "MIT",

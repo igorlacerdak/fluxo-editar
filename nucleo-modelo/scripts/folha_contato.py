@@ -3,7 +3,7 @@
 
 Uso: folha_contato.py <spec.json> <saida.png>
 spec = {
-  "titulo": "edito-com-ia · assets r01 · responda por número (ex.: a1 1, a3 2)",
+  "titulo": "meu-video · assets r01 · responda por número (ex.: a1 1, a3 2)",
   "cores": {"fundo": "#0C0C0E", "card": "#141418", "destaque": "#FFE81F", "texto": "#F5F5F2", "dim": "#8A8F98"},
   "itens": [{"id": "a1", "descricao": "Adobe Premiere Pro", "opcoes": [
       {"arquivo": "C:/.../x.svg", "fonte": "Iconify logos", "licenca": "CC0", "res": "vetor"}]}]

@@ -41,6 +41,7 @@ Nada de animar antes disto. É aqui que o estilo se ganha ou se perde, e um quad
 
 ## 3. Ficha do personagem
 Folha com frente e 3/4, e as **6 expressões**: neutro, feliz, bravo, assustado, triste, desconfiado. Aprovar a folha antes de animar.
+- **Revisar uma vez, usar sempre:** personagem, objeto de cena e cenário novos passam por **um** crítico antes da primeira cena, numa folha com as poses difíceis (braço no alto, segurando o objeto, cabeça virando, sentado, de corpo inteiro até a borda do quadro). Aprovados, vão para a biblioteca do estilo ou o elenco do canal, e as cenas usam a peça pronta. Defeito achado depois se conserta **na biblioteca**, não na cena.
 - Olho, pupila, sobrancelha e boca são **peças separadas** (`rosto.hpp`). A **sobrancelha** é a que mais muda a emoção. Peças de expressões diferentes se combinam (sobrancelha brava + sorriso = vilão).
 - Conferir o extremo de cada expressão: no susto a sobrancelha não pode sair da cabeça.
 - **Pisca** a cada 3–4 s, em intervalo irregular; não piscar no meio do susto.
@@ -69,6 +70,23 @@ Base em `oficio-motion.md` §3. No C++ é a `Trilha`: uma deriva lenta somada ao
 
 ## 6. Revisão antes de mostrar
 1. Rascunho em metade do tamanho; folha com 8 quadros por segundo dos momentos fortes.
-2. Olhar **ampliado**: rosto, mãos, junções do contorno, texto, bordas do quadro, o primeiro quadro de cada cena (não pode abrir vazio).
-3. Corrigir e chamar **outro agente** como diretor de animação exigente. Ele recebe só as folhas, o `estilo.md` e a lista de cenas, sem a opinião de quem desenhou, e devolve até 5 defeitos por ordem de gravidade, com cena e tempo. O que não dá para ver em folha (ritmo, tremor) ele diz que não viu.
-4. **No máximo 2 rodadas.** Depois disso quem decide é o usuário, vendo em movimento.
+2. Olhar **ampliado**: rosto, mãos, junções do contorno, texto, bordas do quadro, o primeiro quadro de cada cena (não pode abrir vazio). Corrigir o mais feio **antes** de chamar crítico. **Mãos:** ampliar todas as do vídeo numa folha; no quadro inteiro o erro passa. **Gestos:** quadro a quadro; a medição de saltos não pega objeto que pisca por 1 quadro.
+3. **Triagem no computador** (rascunho inteiro; não gasta agente): `triagem.py <rascunho> <pasta> --plano <plano.json>` (Python do `.venv`). Marca imagem congelada, trecho sem assunto, tranco, salto, câmera parada e clarão. Olhar as folhas e **consertar o que for defeito antes de chamar crítico**; o que é de propósito (raio, luz que falha) fica. Depois rodar de novo no rascunho corrigido.
+4. **Gráfico de movimento** (com ou sem referência em vídeo): `grafico_movimento.py <rascunho> --ref <refs> --saida <pasta>` (Python do `.venv`). **O ritmo do perfil do canal vence a referência:** canal calmo fica abaixo dela de propósito.
+5. **Críticos**, sem a opinião de quem desenhou, no máximo **2 rodadas**:
+
+| O que se revisa | Quem olha |
+|---|---|
+| Cena avulsa ou ajuste numa cena | 1 agente, como diretor de animação exigente: folhas, `estilo.md`, lista de cenas; até 5 defeitos |
+| Vídeo de até 45 s (ou trecho de 15 s ou mais) | equipe: diretor, câmera, desenho e atuação, público + 1 conferente que derruba o que não for real |
+| Vídeo longo | equipe só nas **cenas fortes** (gancho, momentos principais, final e a primeira cena de cada cenário, até ~90 s somados); o resto em blocos de até 90 s com 1 crítico cada; 1 conferente no fim |
+| 2ª rodada | equipe só nas **cenas corrigidas** e nas emendas com as vizinhas |
+
+**Críticos gastam tokens:** avisar o usuário numa linha antes (quantos agentes; o `critica_preparar.py` diz). "Só uma rodada", "só o diretor" ou "sem críticos" valem quando ele pedir. Depois da 2ª, quem decide é ele, vendo em movimento.
+
+### Rodar a equipe
+1. `critica_preparar.py <rascunho> <pasta nova da rodada> --plano <plano.json> --triagem <pasta>\triagem.json --momentos <todo gesto importante, ex.: 12.4-13.2>`, mais `--fortes cn01,cn02,…` no vídeo longo ou `--so cn04,cn05` na 2ª rodada. Os momentos saem **quadro a quadro**: é ali que se vê braço que troca de pose ou cotovelo que inverte, e a triagem não pega isso. O script escreve o `material.json`.
+2. Copiar `<ESTUDIO>\_nucleo\scripts\critica_equipe.js` para a pasta da crítica, dentro do projeto (o Workflow recusa `scriptPath` de fora), com os dados gravados dentro da cópia. Ferramenta Workflow com `scriptPath` = essa cópia. Os dados são o conteúdo do `material.json` mais: `historia` (o que deve acontecer e sentir, por cena), `aprovado` (o que o usuário já aprovou e não se mexe), `estilo` (caminho do `estilo.md`), `referencias` (folhas), `grafico`, `ritmo` (do perfil do canal) e `rodada` (1 ou 2). Sem a ferramenta Workflow: os mesmos críticos em paralelo com a ferramenta Agent e depois o conferente, com os pedidos do arquivo.
+3. Corrigir os `achados`, do mais grave para o menor; achado sem veredito se confere à mão. Defeito que se repete em outras cenas se conserta em todas. O que não for corrigido entra no aviso ao usuário.
+4. Olhar os quadros corrigidos de perto: conserto grande cria defeito novo. Rodar a triagem de novo.
+5. Mostrar ao usuário o vídeo, as notas das rodadas, o que ficou de fora e os tokens gastos. Consertos feitos depois da rodada 2 não têm nota: dizer isso.

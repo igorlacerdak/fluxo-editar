@@ -14,16 +14,24 @@ Busca os arquivos reais que as animações precisam e que não dá para desenhar
 ## Fontes que funcionam bem
 - **Logo:** primeiro uma biblioteca local (os logos que já foram usados), depois fontes de logos oficiais em SVG e o Iconify (coleções como `logos` e `devicon`).
 - **Ícone:** Iconify, com uma opção de cada coleção para dar variedade (Lucide, Phosphor, Tabler…). Vêm em SVG de uma cor, e o render recolore.
-- **Print de site:** navegador sem interface (headless), na resolução do vídeo, com a página como ela abre.
+- **Print de site:** navegador sem interface (headless), na resolução do vídeo, com a página como ela abre. Site que trava o navegador sem interface (verificação de robô, banner de cookies): trocar por outra fonte da mesma notícia.
 
 Pesquise as fontes atuais e as licenças antes de escrever o script de busca.
 
 ## Gameplay e trechos de vídeo
 - Cada gpNN sai desta etapa com **clipe + ini** (ponto de entrada) gravados no estado, escolhidos fugindo de HUD do jogo (menus, legenda, roda de armas) e de fades.
-- Item com sobreposição em ponto fixo (círculo, rótulo): **rastrear o alvo já aqui** (`rastrear.py`), conferindo o alvo ampliado (recorte 2×): o ponto mais brilhante do quadro engana (lanterna em vez do celular, A05).
+- Item com sobreposição em ponto fixo (círculo, rótulo): **rastrear o alvo já aqui** (`rastrear.py`), conferindo o alvo ampliado (recorte 2×): o ponto mais brilhante do quadro engana (lanterna em vez do celular).
+- **Prévia sem baixar:** o storyboard do YouTube (`yt-dlp -f sb0`, mhtml com quadros 320×180) monta a folha de contato; o ponto exato só depois de baixar, porque a prévia erra alguns segundos.
+- **`start_time` ≠ 0:** alguns trechos baixados começam depois de 0. Anotar o `ini` já em pts e conferir o quadro pelo FFmpeg; contar do 1º quadro leva a um trecho errado.
+- **Overlay de desempenho** (FPS, placa de vídeo, medidor na tela) quer dizer gameplay de PC: fica de fora quando a fala diz console.
 - Clipe pedido que não foi achado: anotar a falta aqui, não deixar para a animação descobrir.
 - Respiro de som ("o rádio chiando") se escolhe **ouvindo** (espectro) e vendo a fonte do som na tela, não pela imagem.
 - Na folha, olhar os **cantos ampliados**: marca de placa de captura e logo discreto de canal passam batido no quadro pequeno.
+- **Qualidade:** listar os formatos disponíveis (`yt-dlp -F`) antes de baixar e pegar o maior (1440p ou 4K quando houver).
+- **Trecho com som "limpo"** só entra na lista depois de transcrito ou de checar as legendas: pode haver narrador por cima.
+- **"Áudio refeito"** no `baixar_trechos.py`: conferir a batida com o gesto na tela; o atraso calculado pode errar quando o vídeo passa do fim.
+- **Bilhete, placa, mural:** não chamar de ilegível pela prévia de baixa resolução; conferir em 1440p.
+- **Seguir um objeto na gameplay:** o `rastrear.py` só segue rosto e mãos. Usar o OpenCV CSRT: caixa num quadro bom, rastrear para frente e para trás e conferir numa folha.
 
 ## Como mostrar
 - **Uma folha de contato numerada por rodada** (uma imagem só, com as opções lado a lado sobre o fundo do vídeo), nunca as opções soltas.

@@ -1,11 +1,13 @@
 # Camera do tipo narrado (ed-camera): movimento lento sobre clipes de gameplay e fotos, por plano.
 # uso: camera_narrado.py <pasta_projeto> <plano.json> [--versao vNN]
 #
-# Plano (escrito pelo Claude): lista de planos camNN, cada um com clipe (prefixo do arquivo em gameplay\),
+# Plano (escrito pelo Claude): lista de planos camNN, cada um com clipe (prefixo do arquivo em gameplay\)
+#   ou arquivo (caminho de um video fora de gameplay\, ex.: print renderizado com camera propria; relativo ao projeto ou ao _CLAUDE),
 # ini (s no arquivo), dur (s na saida), taxa (velocidade do clipe), base e eventos.
 #   base zoom : {"tipo":"zoom","de":s0,"ate":s1,"ancora":[x,y]}   ponto da tela que fica parado (linear)
 #   base pan_x/pan_y : {"tipo":"pan_x","s":s,"de":k0,"ate":k1}     olhar de -1 (esquerda/cima) a 1 (direita/baixo), em fracao da margem
 #   eventos   : punch (t), acelera (t = inicio), chegada_dentro, chegada_fora, assenta (t = 0)
+#   congela   : {"em": s, "dur": s}  a montagem congela o clipe ai: a camera para junto e depois retoma de onde parou
 # A escala total = escala da base x escala do evento (camadas separadas); a posicao vem da ancora da base.
 # Transformacao: CSS translate(tx,ty) scale(s) com origem no centro, sobre o video em "cover" no quadro de saida.
 # Saida: _CLAUDE\camera\camera_vNN.json (quadros [s,tx,ty] por plano), eventos_som_vNN.json e avisos.
@@ -26,15 +28,18 @@ def power2_out(u): return 1 - (1 - u) ** 2
 def power2_inout(u): return 2 * u * u if u < 0.5 else 1 - (-2 * u + 2) ** 2 / 2
 def clamp01(u): return max(0.0, min(1.0, u))
 
-def info_clipe(pasta, nome):
-    arqs = glob.glob(os.path.join(pasta, "gameplay", nome + "_*.mp4"))
+def info_clipe(pasta, nome=None, arquivo=None):
+    if arquivo:   # video fora de gameplay\ (print renderizado etc.): o caminho fica como o plano escreveu
+        arqs = [c for c in (os.path.join(pasta, arquivo), os.path.join(pasta, "_CLAUDE", arquivo)) if os.path.isfile(c)]
+    else:
+        arqs = glob.glob(os.path.join(pasta, "gameplay", nome + "_*.mp4"))
     if not arqs:
         return None
     a = arqs[0]
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height:format=duration",
                         "-of", "json", a], capture_output=True, text=True)
     j = json.loads(r.stdout)
-    return {"arquivo": os.path.relpath(a, pasta).replace("\\", "/"), "altura": j["streams"][0]["height"], "dur": float(j["format"]["duration"])}
+    return {"arquivo": arquivo or os.path.relpath(a, pasta).replace("\\", "/"), "altura": j["streams"][0]["height"], "dur": float(j["format"]["duration"])}
 
 def escala_evento(ev, t, perfil, dur):
     tp = ev["tipo"]
@@ -63,11 +68,11 @@ def main():
     anterior = None; fim_anterior = None
     for p in plano["planos"]:
         cid = p["id"]; dur = p["dur"]; taxa = p.get("taxa", 1.0)
-        info = info_clipe(pasta, p["clipe"])
+        info = info_clipe(pasta, p.get("clipe"), p.get("arquivo"))
         if info is None:
-            avisos.append(f"{cid}: clipe {p['clipe']} nao achado"); continue
+            avisos.append(f"{cid}: {'arquivo ' + p['arquivo'] if 'arquivo' in p else 'clipe ' + p['clipe']} nao achado"); continue
         fim_arq = p["ini"] + dur * taxa
-        if fim_arq > info["dur"] - 0.05:
+        if fim_arq > info["dur"] + (0.02 if "arquivo" in p else -0.05):   # o print tem a duracao exata do plano
             avisos.append(f"{cid}: o clipe acaba antes do plano ({fim_arq:.2f} s > {info['dur']:.2f} s): baixar a taxa ou o ini")
         limite = lim["1440p"] if info["altura"] >= 1440 else lim["1080p"]
         n = seg_para_quadro(dur, fps)
@@ -92,6 +97,10 @@ def main():
                 tx, ty = max(-mx, min(mx, tx)), max(-my, min(my, ty))
             s_max = max(s_max, s)
             quadros.append([round(s, 5), round(tx, 2), round(ty, 2)])
+        c = p.get("congela")
+        if c:   # a camera fica parada nos quadros congelados e retoma de onde parou (sem pular); o plano mantem n quadros
+            f0 = min(len(quadros) - 1, seg_para_quadro(c["em"], fps)); nc = seg_para_quadro(c["dur"], fps)
+            quadros = quadros[:f0] + [quadros[f0]] * nc + quadros[f0:f0 + max(0, len(quadros) - f0 - nc)]
         if borda:
             avisos.append(f"{cid}: {borda} quadros mostrariam a borda (corrigido para o limite)")
         if s_max > limite:
@@ -121,7 +130,7 @@ def main():
         saida["planos"].append({"id": cid, "item": p["item"], "t_mapa": p["t"], "dur": dur, "quadros_n": n,
                                 "clipe": info["arquivo"], "ini": p["ini"], "taxa": taxa, "respiro": p.get("respiro", False),
                                 "base": b, "eventos": p.get("eventos", []), "escala_max": round(s_max, 3), "nota": p.get("nota"),
-                                "quadros": quadros})
+                                **({"congela": p["congela"]} if p.get("congela") else {}), "quadros": quadros})
     out_dir = os.path.join(pasta, "_CLAUDE", "camera")
     os.makedirs(out_dir, exist_ok=True)
     arq = os.path.join(out_dir, f"camera_{versao}.json")

@@ -1,6 +1,6 @@
 r"""Limpa a narração montada sem mudar os tempos (vozes.md): tudo o que fica fora das palavras (respiração, estalos,
 bolhas soltas do OmniVoice nas pontas das tomadas, 20-200 ms, até -7 dB) vira silêncio com fades curtos.
-Ordem: voz_montar.py -> transcrever.py -> voz_limpar.py. Base: A05 (18/12), depois do usuário ouvir "respiração" nas pontas.
+Ordem: voz_montar.py -> transcrever.py -> voz_realinhar.py -> voz_limpar.py. Tira a "respiração" das pontas.
 uso: python -I voz_limpar.py <narracao_montada.wav> <palavras.json> <narracao_final.wav> [--relatorio r.json]
 Relatório (padrão: limpeza_<saída>.json ao lado da saída): pedaços silenciados (ruído fora da fala, pelo WhisperX, não
 pelo Whisper medium) e trechos com voz fora das palavras mantidos (fala que o WhisperX não alinhou: conferir). Não sobrescreve.
@@ -75,7 +75,7 @@ while k < n:
             i0 = k * h; seg = np.abs(y[i0:i0 + int(0.12 * sr)]); lim = 10 ** (-40 / 20)
             ac = np.where(seg > lim)[0]
             if len(ac):
-                # 20/12 (A07): rampa de 5 ms começando 5 ms antes do 1o som; a de 25 ms comia a explosão do P/T/K ("Peça" -> "Essa")
+                # rampa de 5 ms começando 5 ms antes do 1o som; a de 25 ms comia a explosão do P/T/K ("Peça" -> "Essa")
                 a0 = max(i0, i0 + ac[0] - int(0.005 * sr)); r = int(0.005 * sr)
                 g[i0:a0] = 0; g[a0:a0 + r] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, len(g[a0:a0 + r])))).astype(np.float32); ataques += 1
     k += 1

@@ -18,7 +18,7 @@ Se `render_rascunho` não estiver `concluido`, pare e sugira terminá-lo.
 - `<ESTUDIO>\_nucleo\sons\` (os novos).
 - Sem nenhuma biblioteca: diga isso, ofereça montar uma com Mixkit/Freesound (lista + "sim") e anote no `bibliotecas.json`.
 - **Índice único** (`indexar_sons.py`, na primeira vez): lê os `catalogo.json` de cada biblioteca e mede duração útil, **tempo até o pico**, forma, brilho; guarda o caminho de origem e a licença. Nada é copiado para indexar. **Ids estáveis:** o mesmo caminho mantém o id ao reindexar; som novo ganha o próximo número (com `--forcar` os ids recomeçam: evitar com vídeo em andamento). No plano, guardar o `caminho` ao lado do id, para conferir.
-- **Faltou som:** Mixkit ou Freesound, licença conferida, **lista + "sim"** antes de baixar; entra em `_nucleo\sons\` e no índice. Não forçar um som ruim: deixar sem e anotar em `sons\faltando.md`.
+- **Faltou som:** Mixkit ou Freesound, licença conferida, **lista + "sim"** antes de baixar; entra em `_nucleo\sons\` e no índice. Download em lote pelo conector do Freesound pode estourar o tempo: no máximo 9 sons curtos por vez. Não forçar um som ruim: deixar sem e anotar em `sons\faltando.md`.
 
 ## Ofício (detalhe em `etapa-sfx.md`)
 - **O som segue o que se vê.** Jump cut sem mudança de plano e troca simples de foto não têm som.

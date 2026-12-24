@@ -5,6 +5,9 @@
 # lista.json: [{"nome":"A1","id":"<youtube id>","ini":20,"fim":30,"audio":false,"desc":"o que mostra","jogo":"GTA 6"}, ...]
 #   audio=true só onde o canal.md permite (ex.: respiro com som do jogo); o resto vem sem áudio.
 # Nunca sobrescreve: arquivo existente é pulado. Nunca baixa o vídeo inteiro.
+# Com áudio: confere a duração do áudio contra a do vídeo; se vier curto (acontece em trailer),
+#   baixa o áudio sozinho (-f ba) no mesmo trecho e junta, atrasado pela sobra do quadro-chave. Conferir a sincronia.
+# Grava start_time do vídeo (pts do 1º quadro) no fontes.json: com start_time ≠ 0, o ini se conta em pts.
 import json, os, subprocess, sys, glob, re, datetime
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -20,6 +23,12 @@ itens = json.load(open(lista, encoding="utf-8"))
 
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:24] or "canal"
 def mmss(t): return f"{int(t)//60:02d}{int(t)%60:02d}"
+def faixas(f):   # duração e start_time de cada faixa
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration,start_time", "-of", "json", f], capture_output=True, text=True)
+    d = {}
+    for st in json.loads(r.stdout or "{}").get("streams", []):
+        d.setdefault(st.get("codec_type"), {"dur": float(st.get("duration") or 0), "ini": float(st.get("start_time") or 0)})
+    return d
 def probe(f):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,codec_name,r_frame_rate",
                         "-of", "json", f], capture_output=True, text=True)
@@ -63,9 +72,34 @@ for it in itens:
         os.remove(src)
         if not tem_video(out): falhas.append((it["nome"], "arquivo sem vídeo válido")); os.remove(out); continue
         for g in glob.glob(glob.escape(tmp) + ".*"): os.remove(g)
+        if au:   # áudio curto ou ausente: baixa o áudio sozinho e junta
+            fx = faixas(out); V_, A_ = fx.get("video", {}), fx.get("audio", {})
+            dv = V_.get("dur", 0)
+            # o áudio cobre o vídeo? (começa até 1 s depois e termina até 1 s antes)
+            da = max(0.0, min(A_.get("ini", 0) + A_.get("dur", 0), V_.get("ini", 0) + dv) - max(A_.get("ini", 0), V_.get("ini", 0))) if A_ else 0.0
+            if da < dv - 1.0:
+                print(f"  áudio curto ({da:.1f} s de {dv:.1f} s cobertos): baixando o áudio sozinho")
+                ta = out[:-4] + ".aud"
+                subprocess.run(["yt-dlp", *Y, "-q", "-f", "ba", "--download-sections", f"*{a}-{b}", "--no-continue",
+                                "-o", ta + ".%(ext)s", f"https://www.youtube.com/watch?v={vid}"])
+                ga = [g for g in glob.glob(glob.escape(ta) + ".*") if not g.endswith((".part", ".ytdl"))]
+                if ga:
+                    sobra = max(0.0, dv - (b - a))   # o vídeo começa no quadro-chave antes de a; o áudio, em a
+                    fix = out[:-4] + ".fix.mp4"
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-i", ga[0], "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                                    "-af", f"adelay={int(sobra * 1000)}:all=1", "-c:a", "aac", "-b:a", "192k", "-t", f"{dv:.3f}",
+                                    "-movflags", "+faststart", fix])
+                    for g in glob.glob(glob.escape(ta) + ".*"): os.remove(g)
+                    if os.path.exists(fix) and faixas(fix).get("audio", {}).get("dur", 0) >= dv - 1.0:
+                        os.replace(fix, out); print(f"  áudio refeito (atraso {sobra:.2f} s): conferir a sincronia")
+                    else:
+                        if os.path.exists(fix): os.remove(fix)
+                        falhas.append((it["nome"], f"áudio continua curto ({da:.1f} s de {dv:.1f} s)"))
+                else: falhas.append((it["nome"], f"áudio curto ({da:.1f} s de {dv:.1f} s) e o -f ba falhou"))
     p = probe(out); v = next((s for s in p.get("streams", []) if s.get("codec_type") == "video"), {})
     dur = float(p.get("format", {}).get("duration", 0) or 0)
-    info = f'{v.get("width")}x{v.get("height")} {v.get("codec_name")} {dur:.1f}s'
+    st0 = faixas(out).get("video", {}).get("ini", 0.0)
+    info = f'{v.get("width")}x{v.get("height")} {v.get("codec_name")} {dur:.1f}s' + (f" · start_time {st0:.2f} s (ini em pts!)" if st0 > 0.05 else "")
     feitos.append((it["nome"], nome, info)); print("  ok", info)
     rel = os.path.relpath(out, proj).replace("\\", "/")
     if rel not in ja:
@@ -74,6 +108,7 @@ for it in itens:
                        "origem": f"https://www.youtube.com/watch?v={vid}&t={int(a)}s", "titulo": m["titulo"], "canal": m["canal"],
                        "trecho": f"{int(a)//60}:{int(a)%60:02d}-{int(b)//60}:{int(b)%60:02d}", "audio": "som do jogo" if au else "sem áudio",
                        "inicio_no_arquivo_s": round(max(0.0, dur - (b - a)), 2),  # o corte começa no quadro-chave anterior
+                       "start_time_s": round(st0, 3),  # pts do 1º quadro: ≠ 0 → o ini se conta em pts, não do 1º quadro
                        "licenca": lic, "credito": f"Gameplay: {m['canal']}", "baixado": datetime.date.today().isoformat()})
         ja.add(rel)
 json.dump(fontes, open(fontes_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

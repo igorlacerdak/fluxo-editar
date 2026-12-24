@@ -45,7 +45,7 @@ Conferir se a skill está instalada antes de propor. As cores e fontes finais s�
 - `prova <pasta> cn01:0.5,1.2 cn02:0.8` → vários instantes numa folha só. É o jeito barato de revisar.
 - `comparar <pasta> cn01:1.2 <referencia.png>` → referência à esquerda, nosso à direita.
 - `rascunho <pasta>` → metade do tamanho. `final <pasta>` → tamanho cheio.
-- `--so cn03` refaz só uma cena; cena sem mudança é reaproveitada sozinha. `--borrao 4` liga o desfoque de movimento (custa 4×).
+- `--so cn03` refaz só uma cena; cena sem mudança é reaproveitada sozinha. O `--so` não junta o vídeo: rodar o `rascunho` inteiro antes de medir ou chamar críticos. `--borrao 4` liga o desfoque de movimento (custa 4×).
 
 **O que a biblioteca tem**
 - `tela.hpp`: formas (`circulo`, `caixa`, `organica` = curva macia por pontos), `toon` (cor + sombra do lado oposto à luz + contorno), `traco` com grossura variável, `degrade`, `radial`, tinta por função (um "shader" por pixel), recorte por máscara, soma e multiplicação, `brilho`, `desfoca`, `vinheta`, `grao`.
@@ -57,6 +57,8 @@ Conferir se a skill está instalada antes de propor. As cores e fontes finais s�
 
 **Regras de código**
 - Tudo é função do tempo `q.t`. Nada de relógio, `rand()` ou variável que acumula de um quadro para o outro: os quadros são desenhados em paralelo e fora de ordem.
+- Valor global novo na biblioteca: `thread_local`, pelo mesmo motivo.
+- `std::pow` de seno com expoente quebrado: `max(0, …)` na base, senão a cena quebra no fim do gesto.
 - Coordenadas sempre no tamanho final (1080×1920 ou 1920×1080); o rascunho se ajusta sozinho.
 - Cálculo pesado que não muda (pontos dentro de uma letra): `static const`, uma vez só.
 - Um personagem ou objeto por arquivo `.hpp`.

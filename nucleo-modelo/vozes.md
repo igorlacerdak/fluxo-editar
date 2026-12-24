@@ -23,16 +23,17 @@ O motor do canal manda quando o `canal.md` restringe (ex.: um canal comercial qu
 - Só use voz de quem autorizou: a própria, ou vozes com licença para isso.
 
 ## Como gerar
+0. **Antes de gerar:** `nvidia-smi`. Um `transcrever.py` esquecido aberto na GPU deixa a geração dezenas de vezes mais lenta e pode derrubar o Voice Studio por falta de memória.
 1. **Plano:** cada trecho do roteiro ganha uma emoção (tabela no estado do vídeo).
 2. **Geração:** `ref_audio` = `wav\<prefixo>_<emoção>.wav`, `ref_text` = a legenda dele, **steps 64**. **3 tomadas por trecho (seeds 42, 7, 123)**; trecho com erro ganha até 3 seeds extras.
-3. **Conferir com o Whisper:** fica a tomada com menos erros. A escolha final é de ouvido (o Claude lista as candidatas; o usuário ouve).
+3. **Conferir com o Whisper:** fica a tomada com menos erros. As escolhidas passam de novo pelo **large-v3** antes de montar: o modelo médio deixa passar palavra errada ou faltando. O Whisper, médio ou grande, pode esconder frase repetida, palavra a mais e sílaba solta no fim. A escolha final é de ouvido (o Claude lista as candidatas; o usuário ouve).
 4. **Listas e checklists:** cada item é uma tomada própria (mesma emoção, 5 seeds); nada de `[pause]` automático (deixa ruído); montar com pausa igual de 0,4–0,5 s; conferir a lista montada com o Whisper.
 5. **Emendar** frases de tomadas diferentes só no silêncio, com crossfade de 30 ms. Backup da versão anterior.
 
 ## Mapa de emoções
-- Abrir em **sério** (não em suspense). Suspense só em revelação sombria, pouco.
+- Abrir em **sério** (não em suspense). Suspense só em revelação sombria, pouco, e nunca na frase que explica (essa vai em neutro).
 - **Neutro** em: explicação comum, citação, parte triste, mecânica ("se você faz X…"), CTA para vídeo antigo, notícia.
-- **Animado** só na revelação, na virada do gancho e no CTA final. Animado em explicação soa "emoção demais".
+- **Animado** só na virada do gancho. Na revelação do meio e no CTA final, **feliz** costuma ser o meio-termo. Animado em explicação soa "emoção demais".
 - Nada de riso em contexto triste. Não pular de emoção dentro do mesmo parágrafo; frase depois de tensão = neutro.
 - O que o usuário elogiou não se refaz: refazer só os trechos apontados.
 
@@ -49,12 +50,18 @@ O motor do canal manda quando o `canal.md` restringe (ex.: um canal comercial qu
 - Erro de fala ou trecho repetido: listar com tempo; o usuário regrava o pedaço ou escolhe o take. Não trocar por voz gerada sem ele pedir.
 
 ## Pronúncia (cresce com os vídeos)
-- Siglas e nomes estrangeiros: testar antes do vídeo e anotar aqui a grafia que funcionou em cada motor.
+- Siglas e nomes estrangeiros: testar antes do vídeo **dentro de um texto corrido** (a frase solta engana) e anotar aqui a grafia que funcionou em cada motor.
 - Número em nome próprio: por extenso ("Parte Dois").
-- Palavra que varia de seed para seed: gerar uma boa de referência e escolher as tomadas por MFCC + DTW contra ela (`voz_gerar.py`, `gta_ref` no plano serve para qualquer palavra).
+- Palavra que varia de seed para seed: gerar uma boa de referência e escolher as tomadas por MFCC + DTW contra ela (`voz_gerar.py`, `gta_ref` no plano serve para qualquer palavra). Se nem isso separar a boa da ruim, mandar as candidatas lado a lado para o usuário escolher de ouvido.
+- Letra solta antes de "é" some: escrever por extenso ("éle", "jota").
 
 ## Limpeza (sempre)
-Denoise leve (`afftdn nr=10`), de-esser, respirações trocadas por piso de −90 dB com fade de 15 ms, **tudo fora das palavras do WhisperX silenciado** (`voz_limpar.py`, depois da transcrição; protege números e trechos com voz), **0 cortes secos**. Ordem: `voz_gerar` → `voz_montar` → `transcrever` → `voz_limpar` (a narração final é a saída do último).
+Denoise leve (`afftdn nr=10`), de-esser, respirações trocadas por piso de −90 dB com fade de 15 ms, **tudo fora das palavras do WhisperX silenciado** (`voz_limpar.py`, depois da transcrição; protege números e trechos com voz), **0 cortes secos**. Ordem: `voz_gerar` → `voz_montar` → `transcrever` → `voz_realinhar` → `voz_limpar` (a narração final é a saída do último).
+
+**Antes do `voz_limpar`:** trecho com voz e sem palavra na transcrição seria silenciado. O `voz_realinhar.py` acha esses trechos e realinha com o texto do plano. Com trechos vizinhos, ele pode perder a 1ª palavra do seguinte: comparar com o roteiro de novo (`comparar_roteiro.py`).
+
+## Refazer frases depois da animação aprovada
+Os tempos não mudam: cada frase nova entra no **início da antiga**; a sobra vira pausa e o aperto fica em até 7%. Cada animação tocada recebe um **mapa de tempo** (pares tempo novo / tempo antigo), e a composição remapeia o tempo para os elementos caírem na fala nova; os eventos de som passam pelo mesmo mapa. Ordem: `voz_encaixar.py` → `transcrever.py` → `mapas_tempo.py` → `voz_limpar.py`.
 
 ## Legenda
 Grafias que o Whisper erra, com a correção. A lista cresce aqui.

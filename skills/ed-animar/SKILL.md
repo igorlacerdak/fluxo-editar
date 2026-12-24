@@ -42,16 +42,18 @@ Se o visual ainda não existe no perfil do canal nem em `_nucleo\estilos\`, siga
 - **narrado:** uma animação por item `mo` (ou uma sequência encadeada, como o gancho), tela cheia, chegando já em movimento e saindo com saída própria. Fotos com anotação entram **dentro** da composição, com o movimento de câmera junto. Repertório: `code-animation-prompts` dá a gramática; cores e fontes são sempre as do perfil.
 - **corte:** sobreposições sobre o rosto de terceiros (HUD de dev, etiquetas mono, círculo/seta/cone presos ao rastreio, barra de progresso, legenda 2–3 palavras com a palavra-chave em destaque), tela dividida com gameplay, cartela de capítulo, encerramento com o @ do canal.
 - **animado:** cenas de personagens pelo rig do canal, boca pelo envelope da voz, squash & stretch, câmera dentro da cena (zoom seco conta como mudança), selos e medidores do perfil.
+  - **Short em pé (C++):** copiar a biblioteca do longo, recentrar a câmera e fazer fundo próprio mais alto (céu, chão, armário). Recorte do 16:9 corta personagem e mostra borda.
 
 ## Ciclo
-1. Construir (por item ou por trecho: "o gancho", "do mo08 ao mo15").
-2. Conferir: `check`/lint, quadros-chave (entrada, ápice, saída) e **olhar**: lugar certo, legível, nada encoberto, borda do recorte limpa. Cena desenhada (`cn`, C++): folha de prova, revisão ampliada e outro agente como diretor de animação, no máximo 2 rodadas (`estilo-e-personagem.md` §6).
+1. Construir (por item ou por trecho: "o gancho", "do mo08 ao mo15"). Cenas desenhadas: blocos de cerca de 10 por aprovação.
+2. Conferir: `check`/lint, quadros-chave (entrada, ápice, saída) e **olhar**: lugar certo, legível, nada encoberto, borda do recorte limpa. Cena desenhada (`cn`, C++): folha de prova e revisão ampliada (`estilo-e-personagem.md` §6); se o pedido é só uma cena, um agente como diretor de animação.
 3. Renderizar só o que é renderizado por item (telas cheias do `narrado`, em fila, segundo plano, versão no nome). No `rosto`, `corte` e `animado`, o render sai inteiro na `ed-render`; mostrar aqui só um trecho em 540p se o usuário pedir.
 4. **Eventos para o som** em `eventos_som.json`: tempo, tipo em palavras livres (`card_cai_na_palma`, `carimbo`, `cursor_clica`), força, duração, descrição. Movimento de "vida" não é evento.
 5. Registrar no estado: arquivo, versão, direção da saída, eventos.
+6. **Cenas desenhadas todas prontas** (ou trecho de 15 s ou mais): `render_cpp.py rascunho` → **triagem** no computador e conserto do que ela achar → **gráfico de movimento** → **críticos**, no máximo 2 rodadas: equipe no vídeo curto; no longo, equipe só nas cenas fortes e 1 crítico por bloco; 2ª rodada só no que foi corrigido. Tudo em `estilo-e-personagem.md` §6. Avisar o usuário numa linha antes dos críticos, com o número de agentes. Só depois mostrar o rascunho. Vídeo sem cena desenhada pula este passo, a não ser que o usuário peça.
 
 ## Revisão
-Quadro-chave de cada item novo numa folha por trecho; o usuário vê em movimento no rascunho. Por id ("mo04 mais lento", "in07 tira"). Feedback geral ("amador", "sem vida") pede **refazer** o item, não retocar: diga numa frase a nova direção. Revisão que muda a duração: mudar no mapa e na composição. Anote aprendizados; padrão que funcionou vira item do `catalogo.md` quando o usuário aprovar. Tudo pronto: `concluido`.
+Quadro-chave de cada item novo numa folha por trecho; o usuário vê em movimento no rascunho. Por id ("mo04 mais lento", "in07 tira"). Feedback geral ("amador", "sem vida") pede **refazer** o item, não retocar: diga numa frase a nova direção. Revisão que muda a duração: mudar no mapa e na composição. Anote aprendizados; padrão que funcionou vira item do `catalogo.md` quando o usuário aprovar. Antes de concluir, conferir se a **camada de texto** do mapa (cartões, legenda) também está feita, não só as cenas. Tudo pronto: `concluido`.
 
 ## Regras
 - Nunca sobrescrever um render. Nunca usar o desenho de outro canal: referências são gramática.

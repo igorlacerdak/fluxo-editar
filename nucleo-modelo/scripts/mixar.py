@@ -28,16 +28,38 @@ Saídas em _CLAUDE\\som\\: mix_vNN.wav (48 kHz, 24 bits, estéreo), stems_vNN\\ 
 relatorio_vNN.json, e os sons usados copiados em sons\\ (nunca mexe nos originais).
 """
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
 
 SR = 48000
 INDICE = Path(__file__).resolve().parent.parent / "sons" / "indice.json"
+
+
+def copiar_seguro(origem, destino):
+    """Copia por um temporário próprio e troca no fim: várias mixagens do mesmo projeto podem rodar juntas."""
+    if destino.exists():
+        return
+    tmp = destino.with_name(f"{destino.name}.{os.getpid()}.tmp")
+    try:
+        shutil.copy2(origem, tmp)
+        for tentativa in range(20):
+            try:
+                os.replace(tmp, destino)
+                return
+            except PermissionError:   # no Windows: outra mixagem está pondo ou lendo o mesmo arquivo
+                if destino.exists():
+                    return
+                time.sleep(0.1)
+        os.replace(tmp, destino)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def ler(arq, filtros=None):
@@ -252,8 +274,7 @@ def main():
     dest = som_dir / "sons"
     dest.mkdir(parents=True, exist_ok=True)
     for nome, p in usados.items():
-        if not (dest / nome).exists():
-            shutil.copy2(p, dest / nome)
+        copiar_seguro(p, dest / nome)
 
     rep = {"versao": versao, "plano": str(plano_arq), "voz": {"rms_fala_db": round(v_rms, 1), "pico_db": round(v_pico, 1),
            "cadeia": plano.get("voz_cadeia")}, "ganho_final_db": round(ganho, 2), "limitador_dbfs": round(lim, 2),

@@ -75,7 +75,17 @@ Cada um traz os números do estilo, a biblioteca C++ e as cenas de um vídeo de 
 
 O exemplo com cenário 3D (`exemplo-farol3d/`) precisa também de Chrome, three e playwright (`npm install` na pasta `tres/` dele). Testado só no Windows.
 
-**Já usa uma versão anterior?** O plugin não troca nada sozinho no seu `_nucleo`. Para ter as novidades, copie `nucleo-modelo/estilos/contorno-coral/` para `_nucleo/estilos/`. Quem vem da 1.1.0 precisa também de `scripts/render_cpp.py` e `motor-cpp/`: a versão antiga podia fechar sozinha no Windows.
+### Revisão da animação (novo na 1.4.0)
+
+Antes de mostrar um rascunho desenhado, o fluxo:
+
+1. **Procura defeitos no computador**, sem gastar tokens: imagem congelada, trecho vazio, tranco de câmera, salto entre quadros (`triagem.py`).
+2. **Mede o movimento** e compara com as suas referências num gráfico (`grafico_movimento.py`).
+3. **Chama críticos** (`critica_equipe.js`): em vídeo curto, quatro agentes e um conferente que derruba o que não for real; em vídeo longo, a equipe só nas cenas fortes. No máximo duas rodadas. Isso gasta tokens: ele avisa quantos agentes vão rodar, e você pode pedir "sem críticos".
+
+A 1.4.0 também traz conserto de narração (acha fala que a transcrição perdeu, troca uma frase sem mexer nas animações prontas) e transcrição que se ajusta à memória livre da placa.
+
+**Já usa uma versão anterior?** O plugin não troca nada sozinho no seu `_nucleo`. O `/editar` oferece copiar os arquivos novos e mostra a diferença dos que mudaram. O estilo `contorno-coral` mudou na 1.3.0: copie `nucleo-modelo/estilos/contorno-coral/` para `_nucleo/estilos/`. Quem vem da 1.1.0 precisa também de `scripts/render_cpp.py` e `motor-cpp/`: a versão antiga podia fechar sozinha no Windows.
 
 A ideia do motor C++ partiu [deste vídeo do canal LABS](https://www.youtube.com/watch?v=bcSQOIU7Jrk). O código e os guias daqui foram escritos do zero.
 

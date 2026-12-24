@@ -59,7 +59,7 @@ O contraste de velocidades é o que dá fluidez: entrada rápida sobre câmera l
 ## 4. Troca de cena
 - **Speed ramp:** a cena acelera numa direção (`power4.in`, ~1 s), desfoque de movimento direcional no pico, corte no frame mais rápido, a cena nova chega na mesma direção e velocidade e freia (`expo.out`, ~1,5 s). A saída é mais longa que a entrada.
   - **Percurso:** o conteúdo ainda tem de estar no quadro no corte. Em 1080p, ~700 px na saída e ~560 px na chegada. Com ~1.300 px o conteúdo some antes do corte e sobram frames vazios.
-  - **Explicação dividida em vários itens** (grafo mo27–29 do A05): um mundo só, com tempo global por item; os cortes emendam sem salto.
+  - **Explicação dividida em vários itens** (grafo mo27–29): um mundo só, com tempo global por item; os cortes emendam sem salto.
   - **Casar a velocidade no corte:** velocidade final do `power4.in` = 4·D/T; inicial do `expo.out` ≈ 6,93·D/T. Ex.: 700 px em 1 s → 2.800 px/s; 560 px em 1,5 s → ~2.590 px/s.
   - A cena nova já chega com o conteúdo principal no quadro; os detalhes entram em cascata ~0,2 s depois.
 - **Movimento rápido no mesmo mundo:** o que sai acelera, o que entra freia, mesma direção. Um pouco mais longo que ~20 f; mais curto que isso fica "duro".

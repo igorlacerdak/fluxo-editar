@@ -2,7 +2,7 @@
 r"""Transcrição com tempo por palavra (ed-preparar, todos os canais). WhisperX + alinhamento forçado + VAD.
 
   .venv\Scripts\python.exe -B scripts\transcrever.py <audio16k.wav> <saida_pasta> --lingua pt [--termos "A, B, C"]
-                                                   [--modelo large-v3] [--compute float16] [--batch 4]
+                                                   [--modelo large-v3] [--compute float16|int8] [--batch 4]
 
 Grava em <saida_pasta>:
   palavras.json  {"lingua","modelo","duracao","segmentos":[{s,e,texto}], "palavras":[{w,s,e,p,seg,retr?}],
@@ -12,7 +12,8 @@ O tempo é o do arquivo de áudio (= tempo da fonte).
 Armadilhas tratadas:
 - contexto inicial (termos) às vezes inventa frase ou pula take repetido: todo trecho com energia de voz
   e sem palavra (>= 0,6 s) é retranscrito SEM o contexto e entra no lugar (marcado "retr").
-- VRAM de 6 GB: float16 batch 4; sem memória cai sozinho para int8.
+- VRAM de 6 GB: float16 batch 4; sem memória cai sozinho para int8. Com menos de 3,5 GB livres o float16 enche a placa e
+  trava sem dar erro: sem --compute, mede a memória livre antes e usa int8 com batch até 2.
 - palavra sem tempo depois do alinhamento (número, sigla): herda o tempo interpolado dos vizinhos.
 """
 import os, sys, json, argparse, gc, pathlib
@@ -23,6 +24,7 @@ os.environ.setdefault("TORCH_HOME", str(RAIZ / "modelos" / "torch"))
 
 import numpy as np
 
+VRAM_MIN = 3.5   # GB livres para rodar em float16
 ESTICADA = 1.2   # s: palavra mais longa que isso foi esticada pelo alinhamento sobre fala não transcrita
 
 
@@ -70,7 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("wav"); ap.add_argument("saida")
     ap.add_argument("--lingua", default="pt"); ap.add_argument("--termos", default="")
-    ap.add_argument("--modelo", default="large-v3"); ap.add_argument("--compute", default="float16")
+    ap.add_argument("--modelo", default="large-v3"); ap.add_argument("--compute", default=None)
     ap.add_argument("--batch", type=int, default=4)
     a = ap.parse_args()
     import torch, whisperx
@@ -95,7 +97,11 @@ def main():
     ALIN = {"pt": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese", "en": None}
     alin_dir = baixar(ALIN[a.lingua]) if ALIN.get(a.lingua) else None
 
-    compute = a.compute if dev == "cuda" else "int8"
+    compute = (a.compute or "float16") if dev == "cuda" else "int8"
+    if dev == "cuda":
+        livre = torch.cuda.mem_get_info()[0] / 1024**3
+        if a.compute is None and livre < VRAM_MIN: compute, a.batch = "int8", min(a.batch, 2)
+        print(f"GPU: {livre:.1f} GB livres, usando {compute}, batch {a.batch}", flush=True)
     try:
         modelo = carregar(compute, True)
         res = modelo.transcribe(audio, batch_size=a.batch, language=a.lingua)
