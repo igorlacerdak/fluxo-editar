@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 nucleo-modelo/modelos/*
 !nucleo-modelo/modelos/.gitkeep
+node_modules/
+_3d/

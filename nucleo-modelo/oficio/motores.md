@@ -12,6 +12,7 @@ O motor do canal (`canal.md`) continua sendo o padrão. Este guia serve para dec
 | Milhares de partículas, fumaça, fogo, água, túnel, campo de força | **C++** | cada pixel é calculado; no navegador engasga |
 | Estilo próprio copiado da gramática de uma referência | **C++** | não fica com "cara de template" |
 | 3D de blocos, bonecos simples, mapa 3D, objeto explodido | **three.js** pelas skills prontas (§2) | luz, sombra e câmera 3D de graça |
+| Personagem 2D desenhado num lugar em que a câmera dá a volta, sobe ou se afasta muito | **C++ + cenário three.js** (estilo `contorno-coral`, `exemplo-farol3d\`) | a câmera ganha volume e o personagem continua desenho; mais lento e ~10 GB temporários a cada 21 s |
 | Cenário 3D elaborado, material realista, simulação | **Blender** (opcional) | só com o "sim" e quando o vídeo pedir: é um programa à parte, mais lento |
 | Foto de arquivo com câmera, corte, junção | **FFmpeg** | não precisa de motor |
 

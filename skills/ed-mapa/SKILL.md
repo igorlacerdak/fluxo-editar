@@ -32,7 +32,7 @@ Um script (`seq_fala.py`) converte transcrição e gestos para o tempo da sequê
 | `cnNN` | cena de personagens (plano da shot list) | `animado` |
 Respiro com fala do jogo em outra língua já entra no mapa com legenda traduzida (o perfil do canal diz o layout).
 
-**Motor por item:** o padrão é o do canal e não precisa ser escrito. Quando outro explica melhor (personagem desenhado, pincel, milhares de partículas → C++; mundo de jogo 3D → skill three.js), anote `motor: cpp` ou `motor: /roblox` no item, com o porquê em meia linha; a tabela está em `_nucleo\oficio\motores.md` §1. O usuário aprova junto com o mapa. Visual novo para o canal: avise que haverá um quadro de prova antes de animar.
+**Motor por item:** o padrão é o do canal e não precisa ser escrito. Quando outro explica melhor (personagem desenhado, pincel, milhares de partículas → C++; mundo de jogo 3D → skill three.js; câmera que dá a volta ou se afasta muito em torno de personagem 2D → C++ com cenário 3D), anote `motor: cpp`, `motor: cpp+3d` ou `motor: /roblox` no item, com o porquê em meia linha; a tabela está em `_nucleo\oficio\motores.md` §1. O usuário aprova junto com o mapa. Visual novo para o canal: avise que haverá um quadro de prova antes de animar.
 
 ## 4. Trechos e storyboard
 - Defina o **fim do gancho**, os blocos e o fechamento; confirme numa linha ("Gancho até 0:12. Confere?").

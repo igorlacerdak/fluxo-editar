@@ -1,18 +1,28 @@
 #include "farol.hpp"
 #include "nina.hpp"
-// Sala da lâmpada: janelas, mar escuro lá fora.
+// Sala da lâmpada: janelas, mar escuro lá fora. Mundo largo para a câmera voar.
 static void sala(Tela& T) {
-  ceu(T, 0, 1150); T.pinta(circulo({250, 420}, 70), hex(0xe9e2c8)); for (int i = 0; i < 40; i++) T.pinta(circulo({sorteio(11, i) * 1080, sorteio(12, i) * 900}, 3), hex(0xfff1cf, .7f)); mar(T, 1, 0, 1150, 250, .6f);
-  for (int i = 0; i < 4; i++) { float x = 30.f + i * 340; T.pinta(caixa(x - 26, 0, 52, 1920), hex(0x5a4a52)); T.pinta(caixa(x - 26, 0, 14, 1920), hex(0x7c6462)); } T.pinta(caixa(0, 1270, 1080, 650), pintura(hex(0x6e4a44), .12f, 5, 0)); T.pinta(caixa(0, 1250, 1080, 40), hex(0x8a6458)); T.pinta(caixa(0, 90, 1080, 46), hex(0x5a4a52)); T.desfoca(5);
+  ceu(T, 0, 1150); T.pinta(circulo({180, 380}, 78), hex(0xf2ead0)); halo(T, {180, 380}, 330, hex(0x8ea2e8), .5f); for (int i = 0; i < 170; i++) T.pinta(circulo({-900 + sorteio(11, i) * 4800, -200 + sorteio(12, i) * 1150}, 3.4f), hex(0xfff1cf, .8f)); mar(T, 1, 0, 1150, 180, .8f);
+  for (int i = 0; i < 9; i++) { float x = -1000 + i * 620.f; T.pinta(organica({{x, 640}, {x + 160, 560}, {x + 330, 600}, {x + 520, 650}, {x + 260, 690}}), hex(0x22305f, .8f)); }
+  for (int i = -3; i < 13; i++) { float x = 30.f + i * 340; T.pinta(caixa(x - 26, -300, 52, 2600), hex(0x5a4a52)); T.pinta(caixa(x - 26, -300, 13, 2600), hex(0x8a6e66)); } T.pinta(caixa(-1000, 1270, 5000, 1200), pintura(hex(0x6e4a44), .14f, 5, 0)); for (int i = -5; i < 22; i++) T.pinta(caixa(i * 190.f, 1300, 7, 1000), hex(0x4a3034, .8f)); T.pinta(caixa(-1000, 1246, 5000, 44), hex(0x9a7060)); T.pinta(caixa(-1000, 90, 5000, 46), hex(0x5a4a52)); T.pinta(caixa(-1000, 90, 5000, 12), hex(0x8a6e66)); T.desfoca(6);
 }
-static float pisca(float t, float q) { return limita((std::fabs(t - q) - .035f) / .06f); }
-// A luz falha, volta, falha... e apaga. Susto.
+static float pisca(float t, float q) { return limita((std::fabs(t - q) - .03f) / .085f); }
+// A lente grande do farol, atrás dela.
+static void lente(Tela& T, float luz) { const Cor M = hex(0x8a6424); peca(T, caixa(-120, 180, 240, 60, 10), M, 6, 3); peca(T, caixa(-100, 240, 200, 1400), hex(0x5b4148), 6, 4); Forma g = organica({{-110, 180}, {-150, 0}, {-90, -170}, {90, -170}, {150, 0}, {110, 180}}); T.pinta(g, radial({0, 0}, 190, mistura(hex(0x3d4c80), hex(0xfff6d0), luz), mistura(hex(0x26325e), hex(0xf2a83c), luz))); dentro(T, g, [&] { for (int i = -4; i < 5; i++) linha(T, fio({-170, i * 38.f}, {-60, i * 46.f}, {60, i * 46.f}, {170, i * 38.f}), 5, 5 + i, mistura(hex(0x6d80bd), hex(0xc87a22), luz)); }); risca(T, g, 7, 6); peca(T, caixa(-100, -214, 200, 48, 10), M, 6, 7); }
+// Pousa nela vindo da janela. A luz falha e apaga; susto; ela olha para o mar e a câmera voa para lá.
+struct Pose { float vira, cab, su, tr; };
+static Pose pose(float t) { float su = gesto(t, 2.02f, .27f, .16f), vi = gesto(t, 2.92f, .40f, .05f), en = std::exp(-3.2f * std::max(0.f, t)) * std::sin(t * 9); return {.85f * vi - .22f * suave((t - 1.5f) / .25f) * (1 - suave((t - 2.04f) / .1f)) - .10f * suave((t - 2.8f) / .12f) * (1 - vi), 3 * std::sin(t * 1.1f) - 5 * su + 7 * vi + 3 * en, su, 1.2f * std::sin(t * .9f) - 2.2f * su + 5 * vi}; }
 void cena(Quadro& q) {
-  Tela& T = q.tela; float t = q.t, z = 1 + .03f * suave(t / 3), luz = t < .75f ? 1 : t < .83f ? .15f : t < 1.05f ? .9f : t < 1.12f ? .1f : t < 1.25f ? .7f : .0f, su = mola((t - 1.27f) / .42f, .16f), pre = suave((t - .8f) / .15f);
-  static const Tela f = [&] { Tela c(T.w, T.h); c.m = amplia(T.ampliaBase); c.ampliaBase = T.ampliaBase; sala(c); return c; }(); Tela b = f; clima(b, mistura(hex(0x8a90c8), hex(0xffd9a0), luz)); cola(T, b, z, {540, 900}); halo(T, {560, 40}, 1100, hex(0xffa040), .55f * luz);
-  Nina n; n.respira = std::sin(t * 2.4f); n.cabelo = 2 * std::sin(t * 1.7f) + 10 * su * std::exp(-3 * std::max(0.f, t - 1.27f)); n.boca = mistura(.8f, -.5f, pre); n.olho = (1 + .32f * su) * pisca(t, .42f) * pisca(t, 2.45f); n.sob = 6 * pre + 24 * su; n.giro = -8 * pre - 8 * su; n.abre = .62f * su; n.cabeca = 3 * std::sin(t * .9f) - 4 * su;
-  float vai = suave((t - 1.75f) / .14f) - 2 * suave((t - 2.15f) / .14f); n.olhar = {mistura(.0f, .75f * vai, t > 1.7f), -.75f * suave((t - .78f) / .1f) * (1 - suave((t - 1.72f) / .14f))};
-  Tela c = camada(T); c.aplica(move(540, 800 + 10 * su) * amplia(1.42f * z)); nina(c, n); clima(c, hex(0x6a74b8), {560, 500}, 2600, hex(0xfff0d2), luz); T.junta(c);
-  acabamento(T); legenda(q, {"Até a noite em que", "a luz apagou."}, .2f, .2f);
+  Tela& T = q.tela; float t = q.t; static const Voadora cam{{540, 9, {{2.95f, .6f, 60, voo}, {3.65f, .60f, 1750, sai}}}, {960, -7, {{2.0f, .45f, -55, voo}}}, {.02f, .045f, {{0, .95f, .19f, chega}, {2.0f, .45f, .20f, voo}, {3.0f, .7f, -.12f, voo}}}, {0, .1f, {{0, .8f, -3, chega}, {2.0f, .4f, 2.4f, voo}, {3.65f, .60f, -4, sai}}}, 1.3f, {}};
+  static const Voadora c2 = [] { Voadora c = cam; c.z.inicio -= .19f; c.g.inicio += 3; return c; }();
+  float luz = t < 1.45f ? 1 - .06f * std::max(0.f, std::sin(t * 40)) : t < 1.53f ? .2f : t < 1.75f ? .95f : t < 1.83f ? .1f : t < 2.0f ? .75f : std::max(0.f, .25f - (t - 2) * 1.5f); Matriz M = c2(t);
+  static const Mundo f = mundo(T, -1000, -300, 4900, 2600, .5f, sala); Tela b(T.w, T.h); b.ampliaBase = T.ampliaBase; olha(b, f, c2(t, 1.25f)); clima(b, mistura(hex(0x8a90c8), hex(0xffd9a0), luz)); T.junta(b); T.m = T.m * M;
+  { Tela l = camada(T); l.m = amplia(T.ampliaBase) * c2(t, 1.12f); l.aplica(move(900, 640) * amplia(1.15f)); lente(l, luz); clima(l, mistura(hex(0x6a74b8), hex(0xfff4dc), luz)); l.desfoca(4); T.junta(l); V2 o = c2(t, 1.12f)({900, 640}); auto m = T.m; T.m = amplia(T.ampliaBase); halo(T, o, 1150, hex(0xffa040), .62f * luz); raios(T, o, 128, 17, 6, 1700, hex(0xffc878), .20f * luz, t); T.m = m; }
+  Pose p = pose(t), a = pose(t - .09f); Nina n; n.respira = std::sin(t * 2.4f); n.vira = p.vira; n.tronco = p.tr; n.cabeca = p.cab; n.cabelo = 7 * (a.cab - p.cab) + 26 * std::tanh(2.2f * (a.vira - p.vira)) + 4 * std::sin(t * 1.9f); n.cabeloY = 60 * (p.su - a.su) + 3 * std::sin(t * 2.4f);
+  float sob = suave((t - 1.48f) / .1f), vai = suave((t - 2.78f) / .1f), solta = suave((t - 2.6f) / .4f); n.sobe = .55f * sob * (1 - p.su) + .1f * p.su; n.olhar = {-.25f * (1 - sob) + .55f * sob * (1 - p.su) + .95f * vai, -.15f - .7f * sob * (1 - p.su)}; n.olho = (.92f + .42f * p.su - .16f * solta * p.su) * pisca(t, .9f) * pisca(t, 3.08f); n.sob = 6 * sob + 20 * p.su; n.giro = -7 * sob - 13 * p.su; n.boca = mistura(.85f, -.45f, sob); n.abre = p.su * (.75f - .35f * solta); n.luzX = -1;
+  float sq = 1 - .035f * suave((t - 1.95f) / .07f) * (1 - suave((t - 2.04f) / .08f)); Tela c = camada(T); c.aplica(move(540, 800) * amplia(1.3f) * move(0, 1100) * amplia(2 - sq, sq) * move(0, -1100)); GROSSO = .86f; nina(c, n); clima(c, hex(0x6f79bd), {900, 500}, 2600, hex(0xfff0d2), luz); contraluz(c, {-10, 9}, mistura(hex(0x5f78c8), hex(0xffd98c), luz), .55f + .35f * luz); T.junta(c);
+  { auto m = T.m; T.m = amplia(T.ampliaBase); poeira(T, t, 46, 0, 0, 1080, 1920, mistura(hex(0x7f93dc), hex(0xffd998), luz), 31); T.m = m; }
+  { Tela g(T.w, T.h); g.ampliaBase = T.ampliaBase; g.m = amplia(T.ampliaBase) * c2(t, .55f); Forma fr = caixa(-1400, -1400, 2960, 4800), bu = caixa(-30, -140, 1190, 2200, 30); std::reverse(bu.c[0].begin(), bu.c[0].end()); fr.soma(bu); g.pinta(fr, mistura(hex(0x1c1a38), hex(0x4a2c30), luz)); g.pinta(caixa(1160, -1400, 26, 4800), mistura(hex(0x3a4480), hex(0xe0954a), luz)); g.pinta(caixa(-60, -170, 1250, 26), mistura(hex(0x2c3468), hex(0xa8683c), luz)); for (int i = 0; i < 8; i++) g.pinta(caixa(-1400, -900 + i * 420.f, 3900, 10), hex(0x120c1c, .35f)); g.desfoca(18); T.junta(g); }
+  rastro(T, c2, t); float en = 1 - limita(t / .3f); if (en > 0) T.tudo(hex(0xffe9b8, en * en)); acabamento(T); legendas(q, {{.45f, 1.25f, "Até a noite"}, {1.3f, 2.05f, "em que a luz"}, {2.1f, 3.6f, "apagou."}});
 }
 CENA(cena)

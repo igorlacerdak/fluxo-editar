@@ -67,7 +67,15 @@ HyperFrames ou Remotion é o motor padrão de cada canal. Uma cena pode usar out
 
 Cada um traz os números do estilo, a biblioteca C++ e as cenas de um vídeo de exemplo com som. Peça "faz no estilo contorno-coral". Personagens e histórias são originais; a referência medida está creditada no `estilo.md` de cada um.
 
-**Já usa a 1.1.0?** Atualize também `scripts/render_cpp.py` e `motor-cpp/` no seu `_nucleo`: a versão antiga podia fechar sozinha no Windows. O `/editar` oferece copiar.
+**Novo na 1.3.0, no `contorno-coral`:** câmera que voa entre as cenas, menina de corpo inteiro que anda, corre, freia e acena com o mesmo desenho do close, pescador no barco, e cenário 3D em three.js com personagem 2D por cima.
+
+![Menina andando, correndo e com o lampião](nucleo-modelo/estilos/contorno-coral/ficha_corpo2.png)
+
+![Pescador no barco e o encontro com a menina](nucleo-modelo/estilos/contorno-coral/ficha_pescador2.png)
+
+O exemplo com cenário 3D (`exemplo-farol3d/`) precisa também de Chrome, three e playwright (`npm install` na pasta `tres/` dele). Testado só no Windows.
+
+**Já usa uma versão anterior?** O plugin não troca nada sozinho no seu `_nucleo`. Para ter as novidades, copie `nucleo-modelo/estilos/contorno-coral/` para `_nucleo/estilos/`. Quem vem da 1.1.0 precisa também de `scripts/render_cpp.py` e `motor-cpp/`: a versão antiga podia fechar sozinha no Windows.
 
 A ideia do motor C++ partiu [deste vídeo do canal LABS](https://www.youtube.com/watch?v=bcSQOIU7Jrk). O código e os guias daqui foram escritos do zero.
 
